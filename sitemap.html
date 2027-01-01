@@ -95,6 +95,7 @@
     <li><a class="carry" href="index.html">Home</a></li>
     <li><a class="carry" href="researched.html">Researched schools</a></li>
     <li id="coaching-line" hidden><a class="carry" href="coaching.html">Coaching changes</a></li>
+    <li id="portal-line" hidden><a class="carry" href="portal/index.html">Transfer portal</a></li>
     <li><a class="carry" href="spring.html">Spring start dates</a></li>
     <li><a class="carry" href="help.html">How to use this site</a></li>
     <li><a class="carry" href="saved-report.html">Saved schools report</a></li>
@@ -106,8 +107,10 @@
 
 </div>
 
-<script src="data/schools.js?v=5d8a5e7e"></script>
+<script src="data/schools.js?v=285d2b0d"></script>
 <script src="compare.js?v=a6c52b4f"></script>
+<script src="portal/counts.js?v=e172e4a5"></script>
+<script>if (window.SITE_PORTAL_COUNTS) document.getElementById("portal-line").hidden = false;</script>
 <script>
 (function(){
 "use strict";

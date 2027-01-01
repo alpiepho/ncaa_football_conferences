@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+<head><script src="../theme.js?v=6e3efdd9"></script>
+<meta charset="UTF-8">
+<title>Transfer Portal</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- Transfer portal (FB_APP.md Phase 2). Source: tools/site/portal.html, copied to site/portal/index.html by
+     tools/portal.py build(). Rows come from portal.js (SITE_PORTAL_LIST); schools from ../data/schools.js. The view and
+     filters live in the address (?view=players&pos=LB&from=FBS&to=FCS), so any view can be bookmarked or linked. -->
+<style>
+  :root{
+    color-scheme: light;
+    --page-bg:#f9f9f7; --surface:#fcfcfb; --surface-raised:#ffffff;
+    --text-primary:#0b0b0b; --text-secondary:#52514e; --text-muted:#898781;
+    --grid:#e1e0d9; --border:rgba(11,11,11,0.10);
+    --accent:#2a78d6; --accent-soft:rgba(42,120,214,0.10);
+    --track:#ebeae4; --warn:#c2410c;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      color-scheme: dark;
+      --page-bg:#0d0d0d; --surface:#1a1a19; --surface-raised:#232322;
+      --text-primary:#ffffff; --text-secondary:#c3c2b7; --text-muted:#8a8984;
+      --grid:#333331; --border:rgba(255,255,255,0.12);
+      --accent:#5a9ce8; --accent-soft:rgba(90,156,232,0.16);
+      --track:#2c2c2a; --warn:#fb923c;
+    }
+  }
+  :root[data-theme="dark"]{
+    color-scheme: dark;
+    --page-bg:#0d0d0d; --surface:#1a1a19; --surface-raised:#232322;
+    --text-primary:#ffffff; --text-secondary:#c3c2b7; --text-muted:#8a8984;
+    --grid:#333331; --border:rgba(255,255,255,0.12);
+    --accent:#5a9ce8; --accent-soft:rgba(90,156,232,0.16);
+    --track:#2c2c2a; --warn:#fb923c;
+  }
+  :root{ --good:#1f8a55; }
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --good:#4fc287; } }
+  :root[data-theme="dark"]{ --good:#4fc287; }
+  *{box-sizing:border-box;}
+  [hidden]{ display:none !important; }
+  body{ margin:0; background:var(--page-bg); color:var(--text-primary);
+        font:15px/1.5 "Work Sans",-apple-system,BlinkMacSystemFont,sans-serif; }
+  .wrap{ max-width:1180px; margin:0 auto; padding:20px 20px 60px; }
+  a{ color:var(--accent); }
+  .home{ font:600 12px/1 "Work Sans",sans-serif; text-decoration:none; color:var(--text-secondary);
+         border:1px solid var(--border); border-radius:999px; padding:6px 12px; background:var(--surface-raised); }
+  .home:hover{ color:var(--accent); border-color:var(--accent); }
+  h1{ font:600 26px/1.2 "Oswald",sans-serif; margin:18px 0 6px; }
+  h2{ font:600 18px/1.3 "Oswald",sans-serif; margin:0 0 4px; }
+  .sub{ color:var(--text-secondary); margin:0 0 6px; max-width:760px; }
+  .updated{ color:var(--text-muted); font-size:13px; margin:0 0 16px; max-width:900px; }
+  .tabs{ display:flex; gap:4px; border-bottom:1px solid var(--grid); margin:0 0 14px; }
+  .tabs button{ font:600 14px/1 "Work Sans",sans-serif; color:var(--text-secondary); background:none; border:0;
+                border-bottom:2px solid transparent; padding:10px 12px; cursor:pointer; }
+  .tabs button[aria-selected="true"]{ color:var(--accent); border-bottom-color:var(--accent); }
+  .filters{ display:flex; flex-wrap:wrap; gap:10px 12px; align-items:flex-end; margin:0 0 14px; }
+  .filters label{ display:flex; flex-direction:column; gap:3px; font-size:12px; font-weight:600; color:var(--text-muted); }
+  .filters select, .filters input{ font:14px/1.2 "Work Sans",sans-serif; color:var(--text-primary); background:var(--surface-raised);
+         border:1px solid var(--border); border-radius:6px; padding:7px 8px; height:34px; max-width:200px; }
+  .filters input{ width:190px; }
+  button.plain{ font:600 13px/1 "Work Sans",sans-serif; color:var(--accent); background:var(--surface-raised);
+         border:1px solid var(--border); border-radius:6px; padding:0 12px; height:34px; cursor:pointer; }
+  button.plain:hover{ border-color:var(--accent); }
+  .say{ font-size:13.5px; color:var(--text-secondary); margin:0 0 10px; max-width:900px; }
+  .say b{ color:var(--text-primary); }
+  .table-scroll{ overflow-x:auto; border:1px solid var(--border); border-radius:10px; background:var(--surface-raised); }
+  table{ width:100%; border-collapse:collapse; font-size:13.5px; }
+  th, td{ text-align:left; padding:7px 10px; border-top:1px solid var(--grid); vertical-align:top; }
+  thead tr:first-child th{ border-top:none; }
+  th{ font:600 12px/1.25 "Work Sans",sans-serif; color:var(--text-muted); background:var(--surface); white-space:nowrap; }
+  th button{ font:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer; }
+  th button:hover{ color:var(--accent); }
+  th[aria-sort] button{ color:var(--text-primary); }
+  th.r, td.r{ text-align:right; font-variant-numeric:tabular-nums; }
+  th.g, td.g{ border-left:1px solid var(--grid); }
+  td.nowrap{ white-space:nowrap; }
+  td small{ display:block; color:var(--text-muted); font-size:12px; }
+  td.name{ font-weight:600; }
+  tr.total td{ font-weight:600; border-top:2px solid var(--grid); }
+  tr.me td{ background:var(--accent-soft); }
+  td a{ text-decoration:none; }
+  td a:hover{ text-decoration:underline; }
+  .lv{ font-size:11px; font-weight:600; color:var(--text-muted); margin-left:5px; }
+  .up{ color:var(--good); } .down{ color:var(--warn); }
+  .muted{ color:var(--text-muted); font-weight:400; }
+  .more{ margin:12px 0 0; }
+  .foot{ margin-top:28px; color:var(--text-muted); font-size:13px; max-width:900px; }
+  .foot p{ margin:0 0 8px; }
+  @media (max-width:640px){
+    .wrap{ padding-inline:14px; }
+    .filters label{ flex:1 1 44%; } .filters select, .filters input{ width:100%; max-width:none; }
+    th, td{ padding:6px 7px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="home carry" href="../index.html">← 00 Home</a>
+  <h1>Transfer Portal</h1>
+  <p class="sub">Who is leaving, who has found a new school, and which positions that opens. A departure opens a spot a
+    recruit might get; an arrival takes one.</p>
+  <p class="updated" id="updated"></p>
+  <div class="tabs" role="tablist" id="tabs">
+    <button type="button" role="tab" data-view="openings">Openings by position</button>
+    <button type="button" role="tab" data-view="schools">By school</button>
+    <button type="button" role="tab" data-view="players">Players</button>
+  </div>
+  <form class="filters" id="filters" onsubmit="return false">
+    <label data-for="schools players">Position <select id="f-pos"></select></label>
+    <label data-for="schools openings">Level <select id="f-level"></select></label>
+    <label data-for="players">From <select id="f-from"></select></label>
+    <label data-for="players">To <select id="f-to"></select></label>
+    <label data-for="players">Move <select id="f-move"></select></label>
+    <label>Conference <select id="f-conf"></select></label>
+    <label>Schools <select id="f-scope"></select></label>
+    <label data-for="players schools"><span id="q-label">Player or school</span> <input id="f-q" type="search" autocomplete="off"></label>
+    <button type="button" class="plain" id="clear">Clear filters</button>
+  </form>
+  <p class="say" id="say" aria-live="polite"></p>
+  <div class="table-scroll"><table id="table"></table></div>
+  <p class="more"><button type="button" class="plain" id="more" hidden></button></p>
+  <div class="foot" id="foot"></div>
+</div>
+<script src="../data/schools.js?v=285d2b0d"></script>
+<script src="../compare.js?v=a6c52b4f"></script>
+<script src="../portal/portal.js?v=a34a9fda"></script>
+<script>
+(function(){
+"use strict";
+var D = window.SITE_DATA, C = window.Compare, P = window.SITE_PORTAL_LIST, settings = C.load();
+var LEVELS = ["FBS", "FCS", "D2"], ORDER = {FBS: 0, FCS: 1, D2: 2, D3: 3, Other: 3};
+var POS = C.POSITIONS.filter(function(p){ return p[0]; }).concat([["ATH", "Athlete"]]);
+var PAGE = 200, shown = PAGE;
+var MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+function $(id){ return document.getElementById(id); }
+function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+function day(iso){ var p = iso.split("-"); return MON[+p[1] - 1] + " " + +p[2]; }
+function fold(s){ return String(s || "").normalize("NFD").replace(/[^ -~]/g, "").toLowerCase(); }
+function plural(n, w){ return n.toLocaleString() + " " + w + (n === 1 ? "" : "s"); }
+Array.prototype.forEach.call(document.querySelectorAll("a.carry"), function(a){ a.href = C.withSettings(a.getAttribute("href"), settings); });
+
+// ---- the schools and each player's move
+var short = {};
+function teamName(t){ return short[t] || (short[t] = C.schoolRecord(t).name); }
+function stateOf(t){ var x = D.teams[t], ip = D.ipeds[String(x.ipedsId)] || {}; return (x.campus || ip).state || ""; }
+P.players.forEach(function(p){
+  p.dest = "tl" in p;
+  p.move = !p.dest ? "" : ORDER[p.tl] < ORDER[p.fl] ? "up" : ORDER[p.tl] > ORDER[p.fl] ? "down" : "same";
+  p.fromName = p.from ? teamName(p.from) : p.fn;
+  p.toName = p.to ? teamName(p.to) : p.tn || "";
+  p.find = fold([p.n, p.fromName, p.from, p.toName, p.to].join(" "));
+});
+
+// ---- view and filters, kept in the address
+var DEF = {view: "openings", pos: "", level: "", from: "", to: "", move: "", conf: "", scope: "", q: "", school: "", sort: ""};
+var f = {}, query = new URLSearchParams(location.search);
+Object.keys(DEF).forEach(function(k){ f[k] = query.get(k) || DEF[k]; });
+if (["openings", "schools", "players"].indexOf(f.view) < 0) f.view = "openings";
+// a plain visit starts at the viewer's own position
+if (!location.search && settings.position) f.pos = settings.position;
+if (f.school && !D.teams[f.school]) f.school = "";
+function keep(){
+  var q = new URLSearchParams();
+  Object.keys(DEF).forEach(function(k){ if (f[k] && f[k] !== (k === "view" ? "" : DEF[k])) q.set(k, f[k]); });
+  history.replaceState(null, "", "?" + q.toString() + location.hash);
+}
+function options(sel, list, value){
+  sel.innerHTML = "";
+  list.forEach(function(o){ var x = el("option", null, o[1]); x.value = o[0]; sel.appendChild(x); });
+  sel.value = value; if (sel.selectedIndex < 0) sel.selectedIndex = 0;
+}
+var saved = C.savedLoad(), home = (settings.home || {}).state || "";
+var others = [["D3", "Division III"], ["Other", "NAIA or other"]];
+options($("f-pos"), [["", "All positions"]].concat(POS), f.pos);
+options($("f-level"), [["", "All levels"]].concat(LEVELS.map(function(l){ return [l, l]; })), f.level);
+options($("f-from"), [["", "Any level"]].concat(LEVELS.map(function(l){ return [l, l]; }), others), f.from);
+options($("f-to"), [["", "Any, or undecided"], ["none", "Still undecided"], ["any", "Has a new school"]].concat(LEVELS.map(function(l){ return [l, l]; }), others), f.to);
+options($("f-move"), [["", "Any move"], ["down", "Moved down a level"], ["up", "Moved up a level"], ["same", "Same level"]], f.move);
+function confOptions(){
+  var by = {};
+  Object.keys(D.conferences).forEach(function(s){ var c = D.conferences[s]; (by[c.division] = by[c.division] || []).push([c.masseyConf, s]); });
+  var sel = $("f-conf"); sel.innerHTML = ""; var any = el("option", null, "All conferences"); any.value = ""; sel.appendChild(any);
+  LEVELS.forEach(function(l){
+    var g = el("optgroup"); g.label = l;
+    (by[l] || []).sort().forEach(function(c){ var o = el("option", null, c[0]); o.value = c[1]; g.appendChild(o); });
+    sel.appendChild(g);
+  });
+  sel.value = f.conf; if (sel.selectedIndex < 0) { sel.value = ""; f.conf = ""; }
+}
+confOptions();
+options($("f-scope"), [["", "All schools"]].concat(saved.length ? [["saved", "My saved schools (" + saved.length + ")"]] : [],
+  home ? [["home", "In " + (C.STATE_NAMES[home] || home)]] : []), f.scope);
+["pos", "level", "from", "to", "move", "scope"].forEach(function(k){ f[k] = $("f-" + k).value; });   // drops values that aren't choices
+$("f-q").value = f.q;
+
+function inScope(t){
+  if (!t) return false;
+  if (f.conf && D.teams[t].confSlug !== f.conf) return false;
+  if (f.scope === "saved" && saved.indexOf(t) < 0) return false;
+  if (f.scope === "home" && stateOf(t) !== home) return false;
+  return true;
+}
+function scoped(){ return !!(f.conf || f.scope); }
+function hasPos(p){ return !f.pos || p.g.indexOf(f.pos) >= 0; }
+
+// ---- drawing
+function link(href, text, cls){ var a = el("a", cls, text); a.href = href; return a; }
+function go(change){ Object.keys(change).forEach(function(k){ f[k] = change[k]; }); sync(); draw(); window.scrollTo(0, 0); }
+function jump(text, change, cls){
+  var q = new URLSearchParams(), a;
+  Object.keys(change).forEach(function(k){ if (change[k]) q.set(k, change[k]); });
+  a = link("?" + q.toString() + location.hash, text, cls);
+  a.addEventListener("click", function(e){ if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); go(Object.assign({}, DEF, change)); });
+  return a;
+}
+function signed(n){ return (n > 0 ? "+" : n < 0 ? "\u2212" : "") + Math.abs(n).toLocaleString(); }
+function head(cols){   // [label, class, sort key, title]
+  var tr = el("tr");
+  cols.forEach(function(c){
+    var th = el("th", c[1] || null);
+    if (c[2]){
+      var b = el("button", null, c[0] + (f.sort.replace("-", "") === c[2] ? (f.sort[0] === "-" ? " ↓" : " ↑") : "")); b.type = "button";
+      b.addEventListener("click", function(){ f.sort = f.sort === "-" + c[2] ? c[2] : f.sort === c[2] ? "-" + c[2] : (c[4] ? c[2] : "-" + c[2]); keep(); draw(); });
+      if (f.sort.replace("-", "") === c[2]) th.setAttribute("aria-sort", f.sort[0] === "-" ? "descending" : "ascending");
+      th.appendChild(b);
+    } else th.textContent = c[0];
+    if (c[3]) th.title = c[3];
+    tr.appendChild(th);
+  });
+  return tr;
+}
+function sorter(keys, fallback){
+  var k = f.sort.replace("-", ""), d = f.sort[0] === "-" ? -1 : 1, get = keys[k];
+  if (!get) return fallback;
+  return function(a, b){
+    var x = get(a), y = get(b), nx = x == null || x === "", ny = y == null || y === "";
+    if (nx || ny) return nx && ny ? fallback(a, b) : nx ? 1 : -1;   // blanks last either way
+    return (typeof x === "string" ? x.localeCompare(y) : x - y) * d || fallback(a, b);
+  };
+}
+function active(p){ return !p.wd; }
+
+// openings: one row per position, each level's players left / arrived / net
+function drawOpenings(table){
+  var lv = f.level ? [f.level] : LEVELS, T = {}, size = {}, tot = {};
+  lv.forEach(function(l){ tot[l] = [0, 0]; size[l] = Object.keys(D.teams).filter(function(t){ return D.teams[t].division === l && (!scoped() || inScope(t)); }).length; });
+  POS.forEach(function(g){ T[g[0]] = {}; lv.forEach(function(l){ T[g[0]][l] = [0, 0]; }); });
+  P.players.filter(active).forEach(function(p){
+    var out = tot[p.fl] && p.from && inScope(p.from), into = p.to && tot[p.tl] && inScope(p.to);
+    if (out) tot[p.fl][0]++;
+    if (into) tot[p.tl][1]++;
+    p.g.forEach(function(g){ if (out) T[g][p.fl][0]++; if (into) T[g][p.tl][1]++; });
+  });
+  var top = el("tr"), blank = el("th", null, ""); top.appendChild(blank);
+  lv.forEach(function(l){ var th = el("th", "g", l + " · " + plural(size[l], "school")); th.colSpan = 3; top.appendChild(th); });
+  var second = el("tr"); second.appendChild(el("th", null, "Position"));
+  lv.forEach(function(){ [["Left", "r g"], ["Arrived", "r"], ["Net", "r"]].forEach(function(c){ second.appendChild(el("th", c[1], c[0])); }); });
+  var th = el("thead"); th.appendChild(top); th.appendChild(second); table.appendChild(th);
+  var tb = el("tbody");
+  function cells(tr, pair, link2){
+    var a = el("td", "r g"), b = el("td", "r"), n = pair[1] - pair[0];
+    a.appendChild(link2 && pair[0] ? link2(0) : document.createTextNode(pair[0].toLocaleString()));
+    b.appendChild(link2 && pair[1] ? link2(1) : document.createTextNode(pair[1].toLocaleString()));
+    tr.appendChild(a); tr.appendChild(b); tr.appendChild(el("td", "r" + (n ? "" : " muted"), signed(n)));
+  }
+  POS.forEach(function(g){
+    if (g[0] === "ATH" && !lv.some(function(l){ return T.ATH[l][0] + T.ATH[l][1]; })) return;
+    var tr = el("tr", g[0] === settings.position ? "me" : null), td = el("td", "name");
+    td.appendChild(jump(g[1], {view: "schools", pos: g[0], level: f.level, conf: f.conf, scope: f.scope}));
+    tr.appendChild(td);
+    lv.forEach(function(l){
+      cells(tr, T[g[0]][l], function(i){
+        var c = {view: "players", pos: g[0], conf: f.conf, scope: f.scope}; c[i ? "to" : "from"] = l;
+        return jump(T[g[0]][l][i].toLocaleString(), c);
+      });
+    });
+    tb.appendChild(tr);
+  });
+  var tr = el("tr", "total"); tr.appendChild(el("td", null, "All players")); lv.forEach(function(l){ cells(tr, tot[l]); }); tb.appendChild(tr);
+  table.appendChild(tb);
+  var some = lv.reduce(function(a, l){ return a + tot[l][0]; }, 0), came = lv.reduce(function(a, l){ return a + tot[l][1]; }, 0);
+  say([["b", plural(some, "player")], " leaving" + (f.level ? " " + f.level : "") + (scoped() ? " at the chosen schools" : "") + ", " + came.toLocaleString() + " arriving so far. ",
+       "Net is arrived minus left: below zero, more left than have been replaced by transfers (high school recruits aren't counted). Most new schools are announced after the window opens on January 4. Pick a position for its schools, or a number for the players."]);
+}
+
+// by school: left, arrived, net and who is still undecided, for the chosen position
+function drawSchools(table){
+  var S = {};
+  Object.keys(D.teams).forEach(function(t){
+    var x = D.teams[t];
+    if ((f.level && x.division !== f.level) || !(scoped() ? inScope(t) : true)) return;
+    if (f.q && fold(teamName(t) + " " + t + " " + x.name).indexOf(fold(f.q).trim()) < 0) return;
+    S[t] = {t: t, x: x, out: 0, into: 0, und: 0, down: 0};
+  });
+  P.players.filter(active).filter(hasPos).forEach(function(p){
+    if (S[p.from]){ S[p.from].out++; if (!p.dest) S[p.from].und++; }
+    if (S[p.to]){ S[p.to].into++; if (p.move === "down") S[p.to].down++; }
+  });
+  var rows = Object.keys(S).map(function(t){ return S[t]; }), any = rows.filter(function(r){ return r.out || r.into; });
+  var base = function(a, b){ return b.out - a.out || ORDER[a.x.division] - ORDER[b.x.division] || a.x.rank - b.x.rank; };
+  any.sort(sorter({school: function(r){ return teamName(r.t); }, conf: function(r){ return r.x.conf; }, rank: function(r){ return ORDER[r.x.division] * 1000 + r.x.rank; },
+    out: function(r){ return r.out; }, into: function(r){ return r.into; }, net: function(r){ return r.into - r.out; }, und: function(r){ return r.und; }, down: function(r){ return r.down; }}, base));
+  var th = el("thead"); th.appendChild(head([["School", null, "school", "", 1], ["Conference", null, "conf", "", 1], ["Massey", "r", "rank", "Rank within its level", 1], ["Left", "r", "out"],
+    ["Arrived", "r", "into"], ["Net", "r", "net", "Arrived minus left", 1], ["Left, undecided", "r", "und", "Left and not committed elsewhere yet; some return"], ["Arrived from a higher level", "r", "down"]])); table.appendChild(th);
+  var tb = el("tbody");
+  any.slice(0, shown).forEach(function(r){
+    var tr = el("tr", r.t === settings.school ? "me" : null), td = el("td", "name");
+    td.appendChild(schoolLink(r.t)); td.appendChild(el("span", "lv", r.x.division)); tr.appendChild(td);
+    tr.appendChild(el("td", null, r.x.conf)); tr.appendChild(el("td", "r", "#" + r.x.rank));
+    [["out", r.out], ["into", r.into]].forEach(function(c){
+      var d = el("td", "r"); d.appendChild(c[1] ? jump(String(c[1]), {view: "players", pos: f.pos, school: r.t}) : document.createTextNode("0")); tr.appendChild(d);
+    });
+    tr.appendChild(el("td", "r", signed(r.into - r.out))); tr.appendChild(el("td", "r", r.und)); tr.appendChild(el("td", "r", r.down));
+    tb.appendChild(tr);
+  });
+  table.appendChild(tb); moreButton(any.length);
+  var name = f.pos ? posName(f.pos).toLowerCase() : "player";
+  say([["b", plural(any.length, "school")], " with " + (f.pos ? "a listed " + name : "a listed player") + " leaving or arriving" + (rows.length > any.length ? "; " + (rows.length - any.length) + " with none listed" : "") + "."]);
+}
+function posName(g){ var p = POS.filter(function(x){ return x[0] === g; })[0]; return p ? p[1] : g; }
+function schoolLink(t){
+  var s = C.schoolRecord(t), a = link(C.withSettings("../" + D.teams[t].confSlug + "-report.html", settings) + "", teamName(t));
+  a.title = "Open the conference report"; return a;
+}
+
+// players
+function drawPlayers(table){
+  var q = fold(f.q).trim();
+  var rows = P.players.filter(function(p){
+    if (!hasPos(p)) return false;
+    if (f.from && p.fl !== f.from) return false;
+    if (f.to === "none" ? p.dest || p.wd : f.to === "any" ? !p.dest : f.to && p.tl !== f.to) return false;
+    if (f.move && p.move !== f.move) return false;
+    if (f.school && p.from !== f.school && p.to !== f.school) return false;
+    // with a From or To level picked, the conference and school choices apply to that side; otherwise to either
+    if (scoped()){
+      var a = inScope(p.from), b = inScope(p.to), toSide = f.to && f.to !== "none" && f.to !== "any";
+      if (toSide && !f.from ? !b : f.from && !toSide ? !a : !(a || b)) return false;
+    }
+    return !q || p.find.indexOf(q) >= 0;
+  });
+  var when = function(p){ return p.cd || p.d || ""; };
+  rows.sort(sorter({name: function(p){ return p.n; }, pos: function(p){ return p.pos; }, from: function(p){ return p.fromName; }, to: function(p){ return p.toName; },
+    when: function(p){ return p.d; }, since: function(p){ return p.y; }, size: function(p){ return p.wt; }, stars: function(p){ return p.st; }, stats: function(p){ return p.s ? p.sr : null; }},
+    function(a, b){ return when(a) < when(b) ? 1 : when(a) > when(b) ? -1 : a.n.localeCompare(b.n); }));
+  var th = el("thead"); th.appendChild(head([["Player", null, "name", "", 1], ["Pos.", null, "pos", "", 1], ["From", null, "from", "", 1], ["To", null, "to", "", 1], ["Listed", null, "when", "The day the source listed the player"],
+    ["In college since", null, "since", "First college season, estimated"], ["Size", null, "size"], ["Stars", "r", "stars", "As a transfer, from CFBD"], [P.meta.season - 1 + " season", null, f.pos ? "stats" : null, f.pos ? "Sorts by yards, tackles, field goals made or punt average" : "Pick a position to sort by this"]]));
+  table.appendChild(th);
+  var tb = el("tbody");
+  rows.slice(0, shown).forEach(function(p){
+    var tr = el("tr"), td = el("td", "name", p.n); if (p.hs) td.appendChild(el("small", null, "from " + (C.STATE_NAMES[p.hs] || p.hs))); tr.appendChild(td);
+    tr.appendChild(el("td", null, p.pos));
+    tr.appendChild(place(p.from, p.fromName, p.fl));
+    if (p.dest){
+      td = place(p.to, p.toName, p.tl);
+      if (p.move === "up" || p.move === "down") td.appendChild(el("small", p.move, p.move === "up" ? "↑ up a level" : "↓ down a level"));
+    } else td = el("td", "muted", p.wd ? "withdrew" : "undecided");
+    tr.appendChild(td);
+    tr.appendChild(el("td", "nowrap", p.d ? day(p.d) : "—"));
+    td = el("td", "nowrap", p.y ? p.y + (p.ye ? " or earlier" : "") : "—"); if (p.left != null) td.appendChild(el("small", null, plural(p.left, "year") + " left")); tr.appendChild(td);
+    tr.appendChild(el("td", "nowrap", p.ht || p.wt ? [p.ht ? Math.floor(p.ht / 12) + "'" + Math.round(p.ht % 12) + '"' : "", p.wt ? p.wt + " lb" : ""].filter(Boolean).join(", ") : "—"));
+    tr.appendChild(el("td", "r", p.st || "—"));
+    tr.appendChild(el("td", p.s ? null : "muted", p.s || (["OL", "LS"].indexOf(p.g[0]) >= 0 || !p.y ? "—" : "none listed")));
+    tb.appendChild(tr);
+  });
+  table.appendChild(tb); moreButton(rows.length);
+  var n = function(fn){ return rows.filter(fn).length; }, bits = [["b", plural(rows.length, "player")]];
+  if (f.school) bits.push(" leaving or joining ", ["b", teamName(f.school)], ": " + n(function(p){ return p.from === f.school; }) + " left, " + n(function(p){ return p.to === f.school; }) + " arrived. ", ["link", "Show all schools", {school: ""}]);
+  else bits.push(": " + n(function(p){ return !p.dest && !p.wd; }).toLocaleString() + " undecided, " + n(function(p){ return p.move === "down"; }) + " moved down a level, " + n(function(p){ return p.move === "up"; }) + " up, " + n(function(p){ return p.move === "same"; }) + " at the same level.");
+  say(bits);
+}
+function place(t, name, level){
+  var td = el("td"); if (t) td.appendChild(jump(name, {view: "players", school: t})); else td.textContent = name;
+  td.appendChild(el("span", "lv", level === "Other" ? "other" : level)); return td;
+}
+function moreButton(n){ var b = $("more"); b.hidden = n <= shown; b.textContent = "Show " + Math.min(PAGE, n - shown) + " more of " + (n - shown).toLocaleString(); }
+$("more").addEventListener("click", function(){ shown += PAGE; draw(true); });
+function say(parts){
+  var s = $("say"); s.innerHTML = "";
+  parts.forEach(function(p){
+    if (typeof p === "string") s.appendChild(document.createTextNode(p));
+    else if (p[0] === "b") s.appendChild(el("b", null, p[1]));
+    else { var b = el("a", null, p[1]); b.href = "#"; b.addEventListener("click", function(e){ e.preventDefault(); go(p[2]); }); s.appendChild(b); }
+  });
+}
+function sync(){
+  ["pos", "level", "from", "to", "move", "conf", "scope", "q"].forEach(function(k){ $("f-" + k).value = f[k]; });
+  shown = PAGE;
+}
+function draw(more){
+  Array.prototype.forEach.call($("tabs").children, function(b){ b.setAttribute("aria-selected", b.getAttribute("data-view") === f.view ? "true" : "false"); });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-for]"), function(l){ l.hidden = l.getAttribute("data-for").split(" ").indexOf(f.view) < 0; });
+  $("q-label").textContent = f.view === "players" ? "Player or school" : "School";
+  var t = $("table"); t.innerHTML = ""; $("more").hidden = true;
+  ({openings: drawOpenings, schools: drawSchools, players: drawPlayers})[f.view](t);
+  if (!more) keep();
+}
+Array.prototype.forEach.call($("tabs").children, function(b){
+  b.addEventListener("click", function(){ f.view = b.getAttribute("data-view"); f.sort = ""; f.school = ""; shown = PAGE; draw(); });
+});
+["pos", "level", "from", "to", "move", "conf", "scope"].forEach(function(k){
+  $("f-" + k).addEventListener("change", function(){ f[k] = this.value; if (k === "pos" && /stats/.test(f.sort)) f.sort = ""; shown = PAGE; draw(); });
+});
+$("f-q").addEventListener("input", function(){ f.q = this.value; shown = PAGE; draw(); });
+$("clear").addEventListener("click", function(){ go(Object.assign({}, DEF, {view: f.view})); });
+
+// ---- dates and notes
+var M = P.meta;
+$("updated").textContent = "List as of " + day(M.pulled) + ", " + M.pulled.slice(0, 4) + ". Players are listed when they announce, and some are missing. FBS and FCS: " +
+  "the transfer window is January 4 to February 8, 2027. Division II: many players aren't listed, and most moves into Division II never are, so its Arrived count stays near zero.";
+[["Sources.", " CollegeFootballData.com (players, schools, stars, rosters and stats)" + (M.small ? " and Small School Portal (" + plural(M.smallAdded, "more Division II player") + ", and years left)" : "") + "."],
+ ["Left and arrived.", " Left counts every listed player who hasn't withdrawn, even if undecided; some go back to their school. Arrived counts announced transfers only, not high school recruits. A player listed at two positions counts at both."],
+ ["In college since", " is an estimate: the player's high school class, or the first FBS or FCS roster with the player on it. It isn't a count of years left to play."],
+ ["Positions", " are the source's labels. Cornerbacks and safeties count as defensive backs, tackles and interior linemen as offensive line."]
+].forEach(function(x){ var p = el("p"); p.appendChild(el("b", null, x[0])); p.appendChild(document.createTextNode(x[1])); $("foot").appendChild(p); });
+draw();
+})();
+</script>
+</body>
+</html>

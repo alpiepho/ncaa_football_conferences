@@ -697,6 +697,13 @@
     flex:0 0 auto;
   }
   .mini-link:hover{ background:var(--accent); color:var(--surface-raised); border-color:var(--accent); }
+  /* phones: the name gets the full width and the links go under it */
+  @media (max-width:640px){
+    .mini-school-row{ flex-wrap:wrap; row-gap:5px; }
+    .mini-school-row .save-label{ flex-basis:100%; }
+    .mini-school-row .save-label + .mini-link{ margin-left:21px; }
+    .mini-link{ padding:5px 7px; }
+  }
 
   footer{
     margin-top:36px;
@@ -1025,6 +1032,8 @@
   <ul class="site-links" aria-label="More pages">
     <li><a id="researched-link" href="researched.html">Researched schools</a>
       <span class="what">which schools have full facts, by conference</span></li>
+    <li id="portal-line" hidden><a id="portal-link" href="portal/index.html">Transfer portal</a>
+      <span class="what">who is leaving and arriving, by position and school</span></li>
     <li><a id="spring-link" href="spring.html">Spring start dates</a>
       <span class="what">when classes start after fall at each school</span></li>
     <li><a id="help-list-link" href="help.html">How to use this site</a>
@@ -1055,8 +1064,9 @@
 </div>
 </main>
 
-<script src="data/schools.js?v=5d8a5e7e"></script>
+<script src="data/schools.js?v=285d2b0d"></script>
 <script src="compare.js?v=a6c52b4f"></script>
+<script src="portal/counts.js?v=e172e4a5"></script>
 <script src="data/places.js?v=9f2e48c7"></script>
 <script>
 (function(){
@@ -1941,6 +1951,7 @@ function addRegion(host, teams){
   if (r) host.appendChild(el("span", "region-tag", "- " + r.toLowerCase()));
 }
 
+var PORTAL = window.SITE_PORTAL_COUNTS || null;
 function renderMiniCard(host, div, confName){
   var teams = (TEAMS_BY_CONF[div] || {})[confName] || [];
   var card = el("div", "mini-card" + (teams.indexOf(settings.school) >= 0 ? " has-current" : ""));
@@ -1982,6 +1993,13 @@ function renderMiniCard(host, div, confName){
     name.appendChild(el("small", null, teamWhere(m) + " · " + t.record + " · Massey #" + t.rank + (m === settings.school ? " · comparing to" : "")));
     label.appendChild(name);
     row.appendChild(label);
+    // portal counts (portal/counts.js, written by tools/portal.py; a copy of the site without that folder shows none)
+    var moves = PORTAL && PORTAL.teams[m];
+    if (moves){
+      var pl = link("mini-link", carry("portal/index.html?view=players&school=" + encodeURIComponent(m)), "Portal " + moves[0] + " out, " + moves[1] + " in");
+      pl.title = "Transfer portal as of " + niceDate(PORTAL.pulled) + ": " + moves[0] + " leaving, " + moves[1] + " arriving";
+      row.appendChild(pl);
+    }
     [link("mini-link", t.niche || google("site:niche.com " + full), "Niche"),
      link("mini-link", (t.links || {}).roster || google(full + " football roster"), "Roster")].concat(
       (t.links || {}).schedule ? [link("mini-link", t.links.schedule, "Schedule")] : [],
@@ -2133,6 +2151,7 @@ C.onSavedChange(function(list){ saved = list; refreshSaved(); measureHeader(); }
 $("researched-link").href = carry("researched.html");
 $("help-link").href = carry("help.html");
 $("help-list-link").href = carry("help.html");
+if (PORTAL){ $("portal-line").hidden = false; $("portal-link").href = carry("portal/index.html"); }
 $("spring-link").href = carry("spring.html");
 $("sitemap-link").href = carry("sitemap.html");
 // saved report/map links carry the current settings (set again whenever the settings line redraws)
