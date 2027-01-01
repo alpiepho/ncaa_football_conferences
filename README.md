@@ -1,29 +1,52 @@
-# NCAA Women's Volleyball Conferences 2026
+# NCAA Football Schools 2026
 
-A static site listing every NCAA Division I, II, and III women's volleyball
-conference, with an interactive map of each conference's schools.
+A static site for comparing the 427 NCAA football programs in the FBS (138),
+FCS (128), and Division II (161), with a report and an interactive map for each
+conference.
 
-Open `index.html`. Each conference card links to its map (`maps/`), its Massey
-Ratings standings, and each school's Niche profile and volleyball roster (a
-search when no verified direct link exists). The index has a search box for
-finding a school or conference.
+Open `index.html`. Each conference card links to its report, its map, and its
+Massey Ratings standings. Each school shows its record and Massey rank, with
+links to its Niche profile, roster, and schedule (a search when no verified
+direct link exists), and a recruiting form where one was found. The index has a
+search box for finding a school or conference.
 
-Each map shows every school at its campus location, numbered by its order
-within the conference by Massey national rank. A school's popup has its
-Massey rank, city and locale type, and 2024-25 tuition + fees. Use the layer
-button to switch between a street map and a terrain map.
+**Edit settings** sets a school to compare with, a position, a graduation year,
+majors, and a home town. Costs, distances, and flights are then worked out for
+that viewer. Settings and saved lists stay in the browser. `help.html` explains
+every page.
+
+Each report compares a conference's schools on cost, majors, location, climate,
+campus size, fan support, flights, and more. Each map shows every school at its
+campus, numbered by its order within the conference by Massey rank (not the
+conference standings).
+
+13 teams have only cost, majors, rank, and location so far. There are no player
+or transfer portal pages yet.
 
 ## Data sources
 
-- **Massey Ratings** (masseyratings.com): conferences, team lists, and
-  national ranks. Snapshot taken 2026-10-25.
+- **Massey Ratings** (masseyratings.com): conferences, team lists, records, and
+  ranks within each level. Snapshot taken 2027-01-01, games through 2026-12-31.
 - **IPEDS** (U.S. Dept. of Education, nces.ed.gov/ipeds): campus coordinates,
-  city, locale type, and 2024-25 tuition + fees. Public-domain federal data.
-- **Map tiles:** Esri World Street Map and World Topo, via Leaflet 1.9.4.
+  majors, enrollment, and 2024-25 tuition + fees. Public-domain federal data.
+- **WICHE** (wiche.edu): 2026-27 WUE reduced tuition for students from Western
+  states, on first-year student rules. Tuition only; fees are extra.
+- **Niche** (niche.com): school grades, read October-November 2026.
+- **Other federal data:** College Scorecard (earnings), NOAA (climate), Census
+  (campus size), and the Department of Transportation (flights and fares).
+- **School and athletics sites:** rosters, schedules, recruiting forms, gear,
+  attendance, and academic calendars.
+- **Map tiles:** Esri street, terrain, and satellite maps, via Leaflet.
 
-Ranks are a point-in-time snapshot and change weekly during the season.
+Ranks and records are a point-in-time snapshot.
+
+## Updating
+
+These pages are generated; don't edit them here. Build them in
+`ncaa_search_stuff_fb` with `python3 tools/build_site.py`, then run `./doit.sh`
+here to copy them in.
 
 ## Hosting
 
-Plain static files with no build step: works from GitHub Pages or straight
-from disk.
+Plain static files with no build step here: works from any static host or
+straight from disk.
