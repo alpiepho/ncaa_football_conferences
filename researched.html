@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head><script src="theme.js?v=5d44d082"></script>
+<head><script src="theme.js?v=6e3efdd9"></script>
 <meta charset="UTF-8">
 <title>Researched Schools</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -100,14 +100,13 @@
 <div class="wrap">
   <a class="home carry" href="index.html">← 00 Home</a>
   <h1>Researched Schools</h1>
-  <p class="sub">Conferences with a full comparison report: every member school has Niche grades, setters and offense,
-    coaching staff, cost and WUE, majors, beach, and AiA. Every other school still appears on its conference map and the
-    index with its IPEDS and Massey data.</p>
+  <p class="sub">Every conference has a comparison report. A researched school also has Niche grades, earnings,
+    gear, calendar, crowds, flights and AIA/FCA; the others show cost, majors, rank and location only, and are in italics below.</p>
   <p class="updated" id="updated"></p>
 
   <div class="tiles" id="tiles"></div>
 
-  <h2>By division</h2>
+  <h2>By level</h2>
   <div class="div-rows" id="divs"></div>
 
   <div id="tables"></div>
@@ -116,13 +115,13 @@
     (or on a map) and send the list from <b>Edit settings → Saved schools → Edit list… → Copy</b>.</p>
 </div>
 
-<script src="data/schools.js?v=a2996a7b"></script>
-<script src="compare.js?v=a0a897c5"></script>
+<script src="data/schools.js?v=67091cc1"></script>
+<script src="compare.js?v=a6c52b4f"></script>
 <script>
 (function(){
 "use strict";
 var D = window.SITE_DATA, C = window.Compare, settings = C.load();
-var DIVS = ["D1", "D2", "D3"], NAMES = {D1: "Division I", D2: "Division II", D3: "Division III"};
+var DIVS = ["FBS", "FCS", "D2"], NAMES = {FBS: "FBS", FCS: "FCS", D2: "Division II"};
 function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 function pct(a, b){ return b ? Math.round(100 * a / b) : 0; }
 function fmt(n){ return n.toLocaleString("en-US"); }
@@ -153,6 +152,7 @@ teams.forEach(function(t){
   if (t.researched) researchedBy[t.division]++;
 });
 var reports = Object.keys(D.conferences).map(function(slug){ var c = D.conferences[slug]; c.slug = slug; return c; });
+function full(c){ return c.schools.every(function(id){ return D.researched[id]; }); }
 var nResearched = Object.keys(D.researched).length, nTeams = teams.length;
 var nConfAll = DIVS.reduce(function(n, d){ return n + Object.keys(confsAll[d]).length; }, 0);
 
@@ -164,7 +164,7 @@ u.appendChild(document.createTextNode(" · Massey ranks from the snapshot of " +
 
 // tiles
 var tiles = document.getElementById("tiles");
-[["Schools researched", nResearched, nTeams, "teams"], ["Conferences with full reports", reports.length, nConfAll, "conferences"]].forEach(function(x){
+[["Schools researched", nResearched, nTeams, "teams"], ["Conferences fully researched", reports.filter(full).length, nConfAll, "conferences"]].forEach(function(x){
   var t = el("div", "tile");
   t.appendChild(el("div", "label", x[0]));
   t.appendChild(el("div", "big", fmt(x[1])));
@@ -176,7 +176,7 @@ var tiles = document.getElementById("tiles");
 // division meters
 var divs = document.getElementById("divs");
 DIVS.forEach(function(d){
-  var row = el("div", "div-row"), nRep = reports.filter(function(c){ return c.division === d; }).length, nConf = Object.keys(confsAll[d]).length;
+  var row = el("div", "div-row"), nRep = reports.filter(function(c){ return c.division === d && full(c); }).length, nConf = Object.keys(confsAll[d]).length;
   row.appendChild(el("div", "d", d));
   [["Schools", researchedBy[d], teamsBy[d]], ["Conferences", nRep, nConf]].forEach(function(x){
     var line = el("div", "line");
@@ -191,29 +191,29 @@ DIVS.forEach(function(d){
 // one table per division: the researched conferences
 var host = document.getElementById("tables");
 DIVS.forEach(function(d){
-  host.appendChild(el("h2", null, NAMES[d] + " conferences researched"));
+  host.appendChild(el("h2", null, NAMES[d] + " conferences"));
   var list = reports.filter(function(c){ return c.division === d; })
     .sort(function(a, b){ return (a.indexTitle || a.title).localeCompare(b.indexTitle || b.title); });
   if (!list.length){ host.appendChild(el("p", "empty", "None yet.")); return; }
   var wrap = el("div", "table-scroll"), tb = el("table");
   var head = el("tr");
-  [["Conference"], ["Schools", "num"], ["Data as of", "hide-sm"], ["Pages"]].forEach(function(h){ var th = el("th", h[1] && h[1] !== "num" ? h[1] : null, h[0]); head.appendChild(th); });
+  [["Conference"], ["Schools", "num"], ["Ranks as of", "hide-sm"], ["Pages"]].forEach(function(h){ var th = el("th", h[1] && h[1] !== "num" ? h[1] : null, h[0]); head.appendChild(th); });
   tb.appendChild(head);
   list.forEach(function(c){
     var tr = el("tr"), size = confsAll[d][c.masseyConf] || c.schools.length;
     var td = el("td"); td.appendChild(el("b", null, c.indexTitle || c.title));
     if (c.stage === "no-niche") td.appendChild(el("span", "stage", " · Niche grades to come"));
-    var rs = c.schools.map(function(id){ return D.researched[id]; }).sort(function(a, b){ return a.name.localeCompare(b.name); });
+    var rs = c.schools.map(C.schoolRecord).sort(function(a, b){ return a.name.localeCompare(b.name); });
     var sn = el("span", "schools");   // each name highlighted for a coaching change, as elsewhere
-    rs.forEach(function(r, i){ if (i) sn.appendChild(document.createTextNode(" · ")); sn.appendChild(C.markCoach(el("span", null, r.name), r.masseyName)); });
+    rs.forEach(function(r, i){ if (i) sn.appendChild(document.createTextNode(" · ")); sn.appendChild(C.markCoach(el(r.researched ? "span" : "em", null, r.name), r.masseyName)); });
     td.appendChild(sn);
     tr.appendChild(td);
-    var n = el("td", "num", c.schools.length + " of " + size);
-    n.appendChild(meter(c.schools.length, size, "mini"));
+    var k = rs.filter(function(r){ return r.researched; }).length, n = el("td", "num", k + " of " + size);
+    n.appendChild(meter(k, size, "mini"));
     tr.appendChild(n);
-    tr.appendChild(el("td", "num hide-sm", c.statsDate ? niceDate(c.dataDate) + " · stats " + niceDate(c.statsDate) : niceDate(c.dataDate)));
+    tr.appendChild(el("td", "num hide-sm", niceDate(c.dataDate)));
     var links = el("td"), box = el("span", "links");
-    [["Report", c.slug + "-report.html"], ["Map", c.slug + "-map.html"], ["Beach", c.slug + "-beach.html"]].forEach(function(l){
+    [["Report", c.slug + "-report.html"], ["Map", c.slug + "-map.html"]].forEach(function(l){
       var a = el("a", null, l[0]); a.href = carry(l[1]); box.appendChild(a);
     });
     links.appendChild(box); tr.appendChild(links);

@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head><script src="theme.js?v=5d44d082"></script>
+<head><script src="theme.js?v=6e3efdd9"></script>
 <meta charset="UTF-8">
 <title>Site Map</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -11,8 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <!-- Every page on the site, one list. Source: tools/site/sitemap.html, copied as is by tools/build_site.py;
-     the conference, outgoing, and history links are computed from data/schools.js (SITE_DATA) and
-     data/history.js (SITE_HISTORY), so the list follows each build. Linked from the index intro's page list. -->
+     the conference links are computed from data/schools.js (SITE_DATA), so the list follows each build. Linked from the index intro's page list. -->
 <style>
   :root{
     color-scheme: light;
@@ -89,29 +88,14 @@
     <a href="#main">Main pages</a>
     <a href="#reports">Conference reports</a>
     <a href="#maps">Other conference maps</a>
-    <a href="#history">Position histories</a>
   </nav>
 
   <h2 id="main">Main pages</h2>
   <ul class="links">
     <li><a class="carry" href="index.html">Home</a></li>
     <li><a class="carry" href="researched.html">Researched schools</a></li>
-    <li id="outgoing-line" hidden></li>
-    <li><a href="portal/all.html">Transfer portal – All</a></li>
-    <li><a href="portal/setters.html">Transfer portal – Setters</a></li>
-    <li><a href="portal/outside-hitters.html">Transfer portal – Outside Hitters</a></li>
-    <li><a href="portal/opposites.html">Transfer portal – Opposites / Right Sides</a></li>
-    <li><a href="portal/middle-blockers.html">Transfer portal – Middle Blockers</a></li>
-    <li><a href="portal/liberos.html">Transfer portal – Liberos / DS</a></li>
-    <li><a href="portal/repeat.html">Transfer portal – Repeat transfers</a></li>
-    <li><a href="portal/d1-down.html">Transfer portal – Commits D1 to D2/D3</a></li>
-    <li><a href="portal/d1-up.html">Transfer portal – Commits D2/D3 to D1</a></li>
-    <li><a href="known/players.html">Known players</a></li>
-    <li><a href="known/map.html">Known players – map</a></li>
     <li id="coaching-line" hidden><a class="carry" href="coaching.html">Coaching changes</a></li>
     <li><a class="carry" href="spring.html">Spring start dates</a></li>
-    <li><a class="carry" href="hometowns.html">Home towns</a> (<a class="carry" href="hometowns/unlv.html">UNLV</a>)</li>
-    <li><a href="portal/graph.html">Transfer portal graph</a></li>
     <li><a class="carry" href="help.html">How to use this site</a></li>
     <li><a class="carry" href="saved-report.html">Saved schools report</a></li>
     <li><a class="carry" href="saved-map.html">Saved schools map</a></li>
@@ -120,60 +104,23 @@
   <h2 id="reports">Conference reports<span class="count" id="reports-count"></span></h2>
   <div id="reports-list"></div>
 
-  <h2 id="maps">Other conference maps<span class="count" id="maps-count"></span></h2>
-  <p class="sub">Conferences without a full report yet: a map of the schools with their IPEDS and Massey data.</p>
-  <div id="maps-list"></div>
-
-  <h2 id="history">Position histories<span class="count" id="history-count"></span></h2>
-  <p class="sub">One-off pages with a school's players at each position, season by season.</p>
-  <div id="history-list"></div>
-
-  <p class="foot">Pages you can also reach from each report: its map and beach page, and a school's position history
-    (in 07 Profile sources) where one exists.</p>
 </div>
 
-<script src="data/schools.js?v=a2996a7b"></script>
-<script src="data/history.js"></script>
-<script src="compare.js?v=a0a897c5"></script>
+<script src="data/schools.js?v=67091cc1"></script>
+<script src="compare.js?v=a6c52b4f"></script>
 <script>
 (function(){
 "use strict";
 var D = window.SITE_DATA, C = window.Compare, settings = C.load();
 if (D.meta.coaching) document.getElementById("coaching-line").hidden = false;   // only when the build had COACH_DATA.txt
-var DIVS = ["D1", "D2", "D3"], NAMES = {D1: "Division I", D2: "Division II", D3: "Division III"};
+var DIVS = ["FBS", "FCS", "D2"], NAMES = {FBS: "FBS", FCS: "FCS", D2: "Division II"};
 function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 function carry(href){ return C.withSettings(href, settings); }
 function link(text, href){ var a = el("a", null, text); a.href = carry(href); return a; }
 function byName(a, b){ return a.localeCompare(b); }
 Array.prototype.forEach.call(document.querySelectorAll("a.carry"), function(a){ a.href = carry(a.getAttribute("href")); });
 
-// same file names as build_site.py map_slug and the index's confMapHref
-function confMapHref(div, confName){
-  var slug = confName.toLowerCase().replace(/&/g, " and ").replace(/'/g, "")
-    .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
-  return "maps/" + div.toLowerCase() + "-" + slug + "-map.html";
-}
-
-// outgoing starters: a line per position page, "Outgoing – Setters" (the transfer portal's lines match)
-var outAt = document.getElementById("outgoing-line"),
-    OUT_NAMES = {S: "Setters", OH: "Outside Hitters", OPP: "Opposites / Right Sides", MB: "Middle Blockers", L: "Liberos / DS"};
-["S", "OH", "OPP", "MB", "L"].forEach(function(code){
-  var li = el("li");
-  li.appendChild(link("Outgoing – " + OUT_NAMES[code], C.OUTGOING_PAGES[code]));
-  outAt.parentNode.insertBefore(li, outAt);
-});
-
-// conferences: Massey conference -> team count, per division
-var size = {};
-DIVS.forEach(function(d){ size[d] = {}; });
-Object.keys(D.teams).forEach(function(m){
-  var t = D.teams[m];
-  if (size[t.division]) size[t.division][t.conf] = (size[t.division][t.conf] || 0) + 1;
-});
 var reports = Object.keys(D.conferences).map(function(slug){ var c = D.conferences[slug]; c.slug = slug; return c; });
-var reported = {};
-reports.forEach(function(c){ reported[c.division + "|" + c.masseyConf] = true; });
-
 var rHost = document.getElementById("reports-list"), nRep = 0;
 DIVS.forEach(function(d){
   var list = reports.filter(function(c){ return c.division === d; })
@@ -187,7 +134,6 @@ DIVS.forEach(function(d){
     var pg = el("span", "pg");
     pg.appendChild(link("Report", c.slug + "-report.html"));
     pg.appendChild(link("Map", c.slug + "-map.html"));
-    pg.appendChild(link("Beach", c.slug + "-beach.html"));
     li.appendChild(name); li.appendChild(pg); ul.appendChild(li);
   });
   nRep += list.length;
@@ -195,35 +141,6 @@ DIVS.forEach(function(d){
 });
 document.getElementById("reports-count").textContent = nRep;
 
-var mHost = document.getElementById("maps-list"), nMap = 0;
-DIVS.forEach(function(d){
-  var names = Object.keys(size[d]).filter(function(n){ return !reported[d + "|" + n]; }).sort(byName);
-  if (!names.length) return;
-  mHost.appendChild(el("h3", null, NAMES[d] + " · " + names.length));
-  var ul = el("ul", "links cols");
-  names.forEach(function(n){
-    var li = el("li");
-    li.appendChild(link(n, confMapHref(d, n)));
-    li.appendChild(el("span", "n", " " + size[d][n]));
-    li.lastChild.style.color = "var(--text-muted)"; li.lastChild.style.fontSize = "12.5px";
-    ul.appendChild(li);
-  });
-  nMap += names.length;
-  mHost.appendChild(ul);
-});
-document.getElementById("maps-count").textContent = nMap;
-
-var ids = (window.SITE_HISTORY || []).filter(function(id){ return D.researched[id]; });
-var hHost = document.getElementById("history-list");
-document.getElementById("history-count").textContent = ids.length;
-if (!ids.length) hHost.appendChild(el("p", "empty", "None yet."));
-else {
-  var ul = el("ul", "links cols");
-  ids.map(function(id){ return {id: id, name: D.researched[id].name}; })
-    .sort(function(a, b){ return byName(a.name, b.name); })
-    .forEach(function(x){ var li = el("li"); li.appendChild(link(x.name, "history-" + x.id + ".html")); ul.appendChild(li); });
-  hHost.appendChild(ul);
-}
 })();
 </script>
 </body>

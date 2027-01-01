@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head><script src="theme.js?v=5d44d082"></script>
+<head><script src="theme.js?v=6e3efdd9"></script>
 <meta charset="UTF-8">
 <title>How to Use This Site</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -87,13 +87,14 @@
 <body>
 <div class="wrap">
   <a class="home carry" href="index.html">← 00 Home</a>
-  <!-- Site version: bump it with every change to the site that viewers will see (features, layout, help text),
-       e.g. 2.3 -> 2.4; data-only weekly updates don't change it. -->
-  <p class="version">Version 4.41</p>
+  <!-- Site version: bump it with every change viewers will see (features, layout, help text); data-only updates don't change it. -->
+  <p class="version">Football version 1.0</p>
   <h1>How to use this site</h1>
-  <p class="sub">A research tool for comparing NCAA women's volleyball programs (Division I, II, and III) for a
-    player choosing where to play, out of high school or from another college: volleyball strength, setters and other positions, coaching staff, academics and majors,
-    cost, campus and location, and beach volleyball.</p>
+  <p class="sub">A research tool for families of high school football players comparing college programs (FBS, FCS and
+    Division II): the school itself, its cost and majors, how far it is, and, later, the roster and transfer portal
+    picture at a position.</p>
+  <div class="card">Rosters, players and the transfer portal aren't here yet. The <b>position</b> and <b>graduation year</b>
+    settings are kept for those pages.</div>
 
   <nav class="toc" aria-label="Contents">
     <a href="#start">Quick start</a>
@@ -102,20 +103,17 @@
     <a href="#reports">Reports</a>
     <a href="#maps">Maps</a>
     <a href="#saved">Saving schools</a>
-    <a href="#share">Sharing</a>
     <a href="#data">Where the data comes from</a>
-    <a href="#phone">On a phone</a>
   </nav>
 
   <h2 id="start">Quick start</h2>
   <ol class="steps">
     <li>Tap <b>Edit settings</b> on the home page and pick a <b>school to compare</b> against (for example, a
-      player's current school, or a favorite; it's optional), a <b>position</b>, any <b>majors</b> of interest, and a <b>home town</b>.
+      favorite, or one that has already offered; it's optional), a <b>position</b>, a <b>graduation year</b>, any <b>majors</b> of interest, and a <b>home town</b>.
       Everything else on the site follows these settings.</li>
-    <li>Browse the <b>Conferences</b> lists: every NCAA conference, with each school's Niche and roster links and a
-      map of the conference.</li>
-    <li>Open a <b>report</b> (<b>Open report</b> on a researched conference's card) for a full side-by-side comparison of every school in a
-      researched conference.</li>
+    <li>Browse the <b>Conferences</b> lists: every FBS, FCS and Division II football conference, with each school's record, rank, and links to its
+      roster and schedule.</li>
+    <li>Open a <b>report</b> (<b>Open report</b> on a conference's card) for a side-by-side comparison of every school in it.</li>
     <li>Tick the box next to any school that looks interesting. Your <b>saved schools</b> get their own report
       and map, and you can send the list to someone.</li>
   </ol>
@@ -123,10 +121,11 @@
   <h2 id="settings">Settings</h2>
   <p>Tap <b>Edit settings</b> at the top of the home page. Changes take effect right away.</p>
   <dl class="sec">
-    <dt>School to compare</dt><dd>Optional: a player's current school, or a favorite. Start typing any NCAA school's name. Reports add it as a highlighted row, maps
+    <dt>School to compare</dt><dd>Optional: a favorite, or any school to measure the others by. Start typing any NCAA school's name. Reports add it as a highlighted row, maps
       show it with a ★, and distances are measured from it.</dd>
-    <dt>Position</dt><dd>Setter, Outside Hitter, Opposite, Middle Blocker, or Libero / DS. Section 05 of each report
-      shows that position's players at every school (see <a href="#reports">Reports</a>).</dd>
+    <dt>Position</dt><dd>Quarterback, running back, wide receiver, tight end, offensive line, defensive line, edge rusher,
+      linebacker, defensive back, kicker, punter, or long snapper. It's kept for the position and portal pages to come;
+      nothing on the site depends on it yet.</dd>
     <dt>Majors</dt><dd>One or more, separated by commas (for example, "Nursing, Kinesiology"). Each becomes a column
       showing which schools offer it and how many students graduate in it each year. Under the box, the site shows
       which official program names it matched; if nothing matches, try the program's official name.</dd>
@@ -138,12 +137,6 @@
     <dt>Multiple columns</dt><dd>The conference and report lists show one per row by default, with the division
       after each name, which is easiest to scroll on a phone. Tick this to show them side by side on a wider
       screen.</dd>
-    <dt>Coaching changes</dt><dd>Schools with a new head coach for next season, or an interim coach named, are
-      highlighted in <span class="coach-new">yellow</span>, and schools whose head coach job is still open in
-      <span class="coach-chg">orange</span>, wherever the school's name appears (conference lists, reports, maps, outgoing and beach pages, and the transfer portal pages); hover a highlighted name to see who left and who was hired. Each report's profile card also has a
-      <b>Coaching change</b> line. The <b>Coaching changes</b> page, linked from the home page, lists them all
-      (Division I, from the Volleyball On SI coaching tracker). On by default; untick it to turn the highlight off
-      (kept in this browser only).</dd>
   </dl>
   <p><b>Copy link with settings</b> makes a link that opens the site with your settings filled in, to bookmark or
     send. <b>Reset</b> clears the settings (it asks first; your saved schools are kept). Settings are kept only in
@@ -151,58 +144,32 @@
 
   <h2 id="index">The home page</h2>
   <ul>
-    <li><b>Conferences</b> (D1, D2, D3): every conference and its schools, with their Massey national rank.
+    <li><b>Conferences</b> (FBS, FCS, D2): every conference and its schools, with their record and their Massey rank within the level.
       Each title ends with the region most of its schools are in ("- west"), the same regions as Create list's
       Region filter (West, Midwest, South, East, by the campus's state; East includes Delaware, Maryland,
       West Virginia, and DC).
-      <span class="chip">Niche</span> and <span class="chip">Roster</span> open those pages in a new tab;
-      <b>Open map</b> shows the conference's schools on a map.</li>
+      <span class="chip">Niche</span>, <span class="chip">Roster</span> and <span class="chip">Schedule</span> open those
+      pages in a new tab; <span class="chip">Recruit form</span> shows where a school's football page links a recruiting questionnaire
+      (it may be the school's general form, and other schools may have one elsewhere on their site). <b>Open standings</b> is
+      the conference on Massey Ratings; <b>Open map</b> shows the conference's schools on a map.</li>
     <li><b>Find a school</b> (under the chips): start typing a school's name (official or short, like "Chico State") or its city and pick it from the
       list. The page scrolls to that school in its conference's list and highlights it, with the conference's
       report and map buttons right there.</li>
-    <li>The chips at the top: <span class="chip">D1</span>, <span class="chip">D2</span> and <span class="chip">D3</span>
-      jump to that division's conferences (a researched conference's card has <b>Open report</b>);
+    <li>The chips at the top: <span class="chip">FBS</span>, <span class="chip">FCS</span> and <span class="chip">D2</span>
+      jump to that level's conferences;
       <span class="chip">Site</span> opens the site map, with every page. Once you've saved schools,
       <span class="chip saved">Report ↗</span> and <span class="chip saved">Map ↗</span> open a report and a map of
       them.</li>
     <li>The introduction is folded under <b>About this site</b>; click it to read it.</li>
     <li>Under it, a short list of other pages:
       <ul>
-    <li><b>Researched schools</b> opens a page showing how many schools and conferences have a full report.</li>
-    <li><b>Outgoing starters</b>: the links after it (Setters, OH, OPP, MB, L/DS) each open a list of researched
-      Division I and Division II programs losing a starter after this season, Division I first, then Division II
-      (the <b>Division</b> filter shows one): one in her last season (graduate students, redshirt
-      seniors, and 5th-year players), then programs whose starter is a senior who may come back for a 5th year. The
-      buttons at the top switch between Setters, Outside hitters, Opposites, Middle blockers, and Liberos / DS.
-      Setters: the main setter (the most assists), plus two-setter (6-2) teams losing one of the two. Outside hitters
-      and middle blockers count two starters; opposites and liberos one.
-      Starters are the top players by kills (outside hitters, opposites), sets played (middle blockers), or digs
-      (liberos / DS). Filter by division, conference, or Massey rank (within each division); the <b>05 ↗</b> link opens the conference report at that
-      school's card in section 05, showing that position for the visit without changing your settings.
-      Each Last season player carries a tag saying how sure that is: <b>Confirmed</b> (four earlier college seasons
-      found, or her school says fifth year), <b>Likely</b>, <b>Unclear</b> (not enough online), or <b>Doubtful</b>
-      (something says she has a season left). The tag links to her entry in the <b>References</b> at the bottom of the
-      page: the years she was on a college roster, quotes from her bio, and links to each roster and her bio. This
-      assumes the 5-in-5 rule (five seasons in five years); waivers don't show online. Division II players have no
-      tags yet: their sections follow the roster class alone. Division II also moved to five years (age-based) from
-      2026-27, so a D2 senior may come back too, though many graduate in four. On every page, each senior who may return is checked the other way, for a 5th year left: <b>Year left</b>, <b>Likely year left</b>,
-      <b>Unclear</b>, or <b>Probably done</b> (this is already her 5th season), with her own entry under
-      <b>References: Seniors who may return</b>. Where the <b>D1 WVB 5 For 5 Tracker</b> (a public Google Sheet, updated daily, that tracks every
-      D1 senior and grad) is definite (no eligibility remaining, returning, retiring, or redshirted earlier), its word sets
-      the tag and her section: a senior it says has no eligibility remaining or isn't returning is listed under <b>Last
-      season</b>, and a graduate student it says is returning or transferring under <b>Seniors, may return</b> (tagged
-      <b>may return</b>). The roster and bio evidence decides only when the sheet says TBA or doesn't list her. Each References entry
-      shows the sheet's 2027 status and senior night first, with a link to the sheet, then our own evidence. <b>Key to the markers</b>, under the filters, opens a list of every
-      tag the page uses and what it means.</li>
-    <li><b>Spring start dates</b> lists every researched Division I and II school by the day classes start after
+    <li><b>Researched schools</b> opens a page showing which schools have full facts. A few have only cost, majors, rank and location.</li>
+    <li><b>Spring start dates</b> lists every researched school by the day classes start after
       fall: the spring semester, or the winter quarter at quarter schools, with their spring quarter too. A chart at
-      the top counts the schools starting each week. Each school links to its profile and its own academic calendar.</li>
-    <li><b>Home towns</b> maps where a team's players come from: every player's home town on this season's roster
-      and next spring's, colored by who stays, who leaves, and who is new. Buttons show one roster or both; the table below lists number, position, year,
-      height, and high school. UNLV for now.</li>
+      the top counts the schools starting each week. Early enrollees start then. Each school links to its profile and its own academic calendar.</li>
     <li><b>How to use this site</b> opens this page (so does the <b>?</b> button by the title).</li>
-    <li><b>Site map</b> lists every page on the site: the main pages, the outgoing starters pages, each researched
-      conference's report, map, and beach page, the maps of the other conferences, the home towns pages, and the position history pages.</li>
+    <li><b>Site map</b> lists every page on the site: the main pages, and each
+      conference's report and map.</li>
       </ul></li>
   </ul>
 
@@ -210,8 +177,7 @@
   <p>A report compares every school in one conference (or your saved schools) against the settings. The chips at
     the top jump to each section:</p>
   <dl class="sec">
-    <dt>01 Table</dt><dd>Everything in one table: national and conference rank, Niche grades, cost, majors, and
-      links to each team's schedule, roster, and stats pages. Click a school's name to jump to its card in 07 Profile.</dd>
+    <dt>01 Table</dt><dd>Everything in one table: national and conference rank, Niche grades, and cost. Click a school's name to jump to its card in 07 Profile.</dd>
     <dt>02 Ranking</dt><dd>A composite score from Niche grades (academics, athletics, campus, diversity), cost, and
       national rank, so schools can be compared at a glance. Cost depends on your home town, so the score does
       too. Click a school's name (beside its bar or in the table) to jump to its card in 07 Profile. Where Niche lists a
@@ -219,22 +185,15 @@
     <dt>03 Cost</dt><dd>Tuition + fees per year at sticker price for your home town (in-state, out-of-state, WUE, or
       private), and the <b>total living on campus</b> (adding food and housing, books, and other expenses). Both are
       2024–25 federal (IPEDS) figures, the latest published; a school's own site may show this year's rate, and some
-      majors (engineering, business) cost more. WUE is shown under each program's rules for transfer students; first-year students may qualify at more schools. Click a school's name (beside its bar or in the table) to jump to its card in 07 Profile.</dd>
+      majors (engineering, business) cost more. WUE is shown under each program's rules for first-year students; most ask for a minimum high school GPA and some have early deadlines or limited places (see the profile card), so it isn't guaranteed. WUE rates are 2026-27 tuition without fees; the other prices are 2024-25 tuition and fees. Click a school's name (beside its bar or in the table) to jump to its card in 07 Profile.</dd>
     <dt>04 Earnings</dt><dd>Median earnings of graduates five years after graduation, from the federal College Scorecard (it replaced Niche, which stopped showing earnings). Click a school's name (beside its bar or in the table) to jump to its card in 07 Profile.</dd>
-    <dt>05 Position</dt><dd>Changes with the position in your settings. <b>Setters:</b> every setter with assists,
-      and whether the team runs a 5-1 or 6-2. <b>Outside hitters and opposites:</b> by kills, with hitting %.
-      <b>Middle blockers:</b> by total blocks. <b>Liberos / DS:</b> by digs. Each player shows class and height, and
-      whether she is likely to return next season (graduate students, redshirt seniors, and 5th-year players are in
-      their final season). Players with no stats yet are listed last. Click a school's name to
-      jump to its card in 07 Profile.</dd>
-    <dt>06 Flags</dt><dd>Quick good / watch / dealbreaker checks: majors offered, affordability, a female coach on
-      staff, beach volleyball, and <b>AIA/FCA</b>: whether Athletes in Action or the Fellowship of Christian Athletes
+    <dt>06 Flags</dt><dd>Quick good / watch / dealbreaker checks: majors offered, affordability, and <b>AIA/FCA</b>: whether Athletes in Action or the Fellowship of Christian Athletes
       lists a ministry at the school (green AIA, FCA, or both; gray "na" when neither is listed, which doesn't rule
       out an informal group). Each school's profile card also has a <b>Local FCA</b> link to FCA's staff finder,
       with the campus zip code to enter: FCA staff serve nearly every area and can say whether there's a huddle.
       Click a school's name to jump to its card in 07 Profile.</dd>
     <dt>07 Profile</dt><dd>A card per school with the details in one place: location, undergraduate enrollment (IPEDS),
-      setters or your position's top players, beach, climate, flags, and every source link. <b>Climate</b> is the July high and January low at
+      climate, flags, and every source link. <b>Climate</b> is the July high and January low at
       the NOAA weather station nearest campus (1991-2020 averages; its <b>Climate</b> link opens NOAA's monthly table),
       and sunny days a year (clear plus partly cloudy) for the nearest of about 250 NOAA cities, with its distance.
       <b>Campus</b> is the land area of the main campus in square miles (acres in parentheses), from the Census Bureau's
@@ -257,7 +216,7 @@
     <dt>08 Spirit</dt><dd><b>School spirit (fan support)</b>: average home crowds at football and men's and women's
       basketball (last complete seasons), from the schools' official game stats (through WMT,
       a stats service; neutral-site games left out), as a rough proxy for school spirit. Each sport is ranked among the
-      researched schools at the same level (FBS, FCS, or D2 for football; the division for the others), both by crowd size and by crowd per 1,000 undergraduates, so a small college that
+      researched schools at the same level (FBS, FCS, or D2 for football; D1 or D2 for the others), both by crowd size and by crowd per 1,000 undergraduates, so a small college that
       fills its gym counts. The <b>Fan support</b> band (Top 10%, Above average, Average, Below average, Bottom 10%)
       combines the two over the sports a school has, at least two; a school without football is rated on the others.
       Researched schools only. Crowds include alumni and townspeople and move with winning, so read the band as a
@@ -271,17 +230,15 @@
       newer report doesn't cover that route. Each airline links to its own site, and <b>Search</b> under an airport opens
       Google Flights with the route filled in (pick a date there). The profile card has the same summary on its <b>Flights</b> line.
       Click a school's name to jump to its card in 07 Profile.</dd>
-    <dt>10 Map, 11 Beach</dt><dd>The conference map, and the beach volleyball rosters (which court players also play
-      beach).</dd>
+    <dt>10 Map</dt><dd>The conference map.</dd>
   </dl>
-  <p>The introduction at the top is folded under <b>About this report</b> (click to open it). It points out what stands out for your settings: which schools offer your majors,
-    where costs are lowest, and <b>openings</b> next season (schools where a starter at your position is a senior
-    or grad student).</p>
+  <p>The introduction at the top is folded under <b>About this report</b> (click to open it). It points out what stands out for your settings: which schools offer your majors
+    and where costs are lowest. There is no section 05 yet: it's kept for the position pages.</p>
 
   <h2 id="maps">Maps</h2>
   <ul>
     <li>Each pin is a school; tap it for its city, ranks, cost or tuition, majors, distances, and links. Pins are
-      numbered by conference rank (or Massey rank on conferences without a report).</li>
+      numbered by conference rank.</li>
     <li>★ is your comparison school; ⌂ is your home town.</li>
     <li>The list beside the map flies to a school when tapped. <b>Show all</b> zooms back out. The layers button
       (top right) switches to terrain or satellite. Each popup also has the school's campus size (compared with your comparison school), climate, and a
@@ -304,7 +261,7 @@
       <b>+ New list</b>, at the end of the dropdown, starts an empty one and opens Edit list… to name it. <b>Delete list</b>
       in Edit list… removes the picked list after asking (your only list is just emptied). Ticking, the saved report and map, and Copy / Edit / Reset all use the list that's picked.</li>
     <li><b>Create list…</b> (next to Edit list…) builds a list from filters over every team, researched or not:
-      division, conference, Massey rank (from / to, where <b>max</b> is the last rank in each division), one or two
+      level (FBS, FCS, D2), conference, Massey rank (from / to, where <b>max</b> is the last rank in each level), one or two
       majors, school size, public or private, cost per year, distance from your home town, region or states, campus
       setting, sunny days, and July / January temperatures. A count shows how many schools match as you go.
       <b>Put in</b> chooses where they go: <b>a new list</b> (the default; it gets the name shown and is picked) or the
@@ -312,52 +269,33 @@
       <b>Create list</b> asks first before replacing schools, or if more than 20 match. Cost and distance use the home town in Settings, like the reports. Your filters are
       remembered in this browser; <b>Reset filters</b> clears them.</li>
     <li><b>Start from a school</b>, the first group in Create list…, finds the schools most like one you pick, up to
-      the number you choose (20 unless you change it). It compares volleyball level, size, public or private, published
+      the number you choose (20 unless you change it). It compares team level (Massey rank), size, public or private, published
       out-of-state tuition, the mix of programs, the kind of school (research university, master's, liberal arts),
       setting, climate, and location, and shows each result as Close, Good, or Loose with what's alike and what differs.
       Untick anything you don't care about. Choose <b>stronger</b> or <b>weaker</b> to look only above or below that
-      school's Massey rank. It stays in the school's division unless you tick others. Any filter you set below replaces
+      school's Massey rank. It stays in the school's level unless you tick others. Any filter you set below replaces
       that comparison and becomes a requirement: tick West and the list is the closest schools in the West.</li>
-    <li>The <b>Researched schools only</b> group adds conference rank, position openings (a senior or grad among the
-      top players at the position in Settings, as in the reports), offense (5-1, 6-2, 3-way split), gear brand (Nike,
-      Adidas, Under Armour, New Balance, or Other; a school switching next year counts as both brands), beach program,
-      AIA or FCA, and a woman on the coaching staff. Only researched schools have these (none in D3 yet), so while one
+    <li>The <b>Researched schools only</b> group adds conference rank, gear brand (Nike,
+      Adidas, Under Armour, New Balance, or Other; a school switching next year counts as both brands), and
+      AIA or FCA. Only researched schools have these, so while one
       is set the others are left out, unless you tick <b>Include schools not researched yet</b>.</li>
     <li>The lists are kept only in this browser and aren't part of shared links. Copy a list to move it to another
       device.</li>
   </ul>
 
-  <h2 id="share">Sharing</h2>
-  <p>The share button next to the home page's title shows a <b>QR code</b> to scan with a phone camera, and a
-    <b>Copy link</b> button. That link opens the site fresh, without your settings or saved schools. To share your
-    settings, use <b>Copy link with settings</b> instead.</p>
-
   <h2 id="data">Where the data comes from</h2>
   <ul>
-    <li><b>Massey Ratings:</b> national ranks, and which conference each team is in.</li>
-    <li><b>Conference standings pages:</b> conference ranks.</li>
-    <li><b>Each team's athletics site:</b> rosters, schedules, player stats (setters and every position), coaching
-      staff, and beach rosters.</li>
+    <li><b>Massey Ratings:</b> national ranks, and which conference each team is in. Ranks are within each level; a conference rank is the
+      school's place among its conference by that rank, not the standings.</li>
+    <li><b>Each team's athletics site:</b> roster, schedule and recruiting links, gear brand and home attendance.</li>
     <li><b>Niche:</b> report-card grades. <b>U.S. Dept. of Education (IPEDS):</b> location, tuition, and
       majors. <b>College Scorecard:</b> median earnings after graduation. <b>Bureau of Transportation Statistics and DOT:</b> airline routes and fares. <b>WICHE:</b> WUE tuition savings.
       <b>NOAA:</b> climate normals and sunny days.</li>
   </ul>
-  <p>Ranks, standings, and player stats are updated during the season; each report says how current its numbers
-    are, near the top. Links marked ↗ open the live source page, which may be newer.</p>
+  <p>Each report says how current its numbers are, near the top. Links marked ↗ open the live source page, which may be newer.</p>
 
-  <h2 id="phone">On a phone</h2>
-  <ul>
-    <li>The lists show one per row, which is easiest to scroll; leave <b>Multiple columns</b> off.</li>
-    <li>Bookmark the site, or add it to your home screen (Share → Add to Home Screen on an iPhone).</li>
-    <li>On an iPhone, Safari can clear the site's stored settings and saved schools if you don't visit for about a
-      week. Bookmark a <b>Copy link with settings</b> link to keep your settings, and copy each list (<b>Edit list… → Copy</b>) to keep your saved
-      schools somewhere safe.</li>
-  </ul>
-
-  <p class="foot">Questions or a school you'd like added: send your saved list (Edit settings → Saved schools →
-    Edit list… → Copy) to whoever shared this site with you.</p>
 </div>
-<script src="compare.js?v=a0a897c5"></script>
+<script src="compare.js?v=a6c52b4f"></script>
 <script>
 // links back carry the viewer's settings, as on every other page
 (function(){

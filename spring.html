@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head><script src="theme.js?v=5d44d082"></script>
+<head><script src="theme.js?v=6e3efdd9"></script>
 <meta charset="UTF-8">
 <title>Spring Start Dates</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -56,18 +56,20 @@
   .updated{ color:var(--text-muted); font-size:13px; margin:0 0 18px; }
   .jump{ display:flex; flex-wrap:wrap; gap:6px 14px; font-size:13px; margin:0 0 6px; }
   .jump a{ font-weight:600; text-decoration:none; }
-  /* histogram: one bar per week, D1 and D2 stacked, the total at the end */
+  /* histogram: one bar per week, the levels stacked, the total at the end */
   .hist{ background:var(--surface-raised); border:1px solid var(--border); border-radius:10px; padding:12px 16px; }
   .hrow{ display:grid; grid-template-columns:120px 1fr 44px; gap:12px; align-items:center; font-size:13px; padding:3px 0; }
   .hrow .wk{ color:var(--text-secondary); white-space:nowrap; }
   .hrow .bar{ display:flex; height:14px; background:var(--track); border-radius:4px; overflow:hidden; }
   .hrow .bar span{ display:block; height:100%; }
-  .hrow .bar .d1{ background:var(--accent); }
-  .hrow .bar .d2{ background:var(--accent); opacity:.45; }
+  .hrow .bar .fbs{ background:var(--accent); }
+  .hrow .bar .fcs{ background:var(--accent); opacity:.6; }
+  .hrow .bar .d2{ background:var(--accent); opacity:.3; }
   .hrow .n{ text-align:right; font-variant-numeric:tabular-nums; }
   .legend{ display:flex; gap:14px; font-size:12px; color:var(--text-muted); margin:8px 0 0; }
   .legend i{ display:inline-block; width:10px; height:10px; border-radius:2px; background:var(--accent); margin-right:5px; vertical-align:-1px; }
-  .legend i.d2{ opacity:.45; }
+  .legend i.fcs{ opacity:.6; }
+  .legend i.d2{ opacity:.3; }
   .facts{ font-size:13px; color:var(--text-secondary); margin:10px 0 0; max-width:900px; }
   .facts b{ color:var(--text-primary); font-weight:600; }
   table{ width:100%; border-collapse:collapse; background:var(--surface-raised); border:1px solid var(--border); border-radius:10px; overflow:hidden; font-size:13.5px; }
@@ -95,7 +97,7 @@
 <div class="wrap">
   <a class="home carry" href="index.html">← 00 Home</a>
   <h1>Spring Start Dates</h1>
-  <p class="sub">When classes start after fall 2026 at every researched D1 and D2 school: the spring semester, or the
+  <p class="sub">When classes start after fall 2026 at every researched school: the spring semester, or the
     winter quarter or term at quarter schools (their spring quarter is in its own column). This is when a player joining
     mid-year, such as an early enrollee or a winter transfer, would start. Dates come from each school's own academic
     calendar, linked.</p>
@@ -110,14 +112,14 @@
     inferred (see the notes at the end; hover for the reason). Calendar is the school's term system (its calendar, else
     the federal IPEDS data).</p>
 </div>
-<script src="data/schools.js?v=a2996a7b"></script>
-<script src="compare.js?v=a0a897c5"></script>
+<script src="data/schools.js?v=67091cc1"></script>
+<script src="compare.js?v=a6c52b4f"></script>
 <script>
 (function(){
 "use strict";
 var D = window.SITE_DATA, C = window.Compare, settings = C.load();
 var MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-var DIVS = ["D1", "D2"], NAMES = {D1: "Division I", D2: "Division II"};
+var DIVS = ["FBS", "FCS", "D2"], NAMES = {FBS: "FBS", FCS: "FCS", D2: "Division II"};
 function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 function carry(href){ return C.withSettings(href, settings); }
 Array.prototype.forEach.call(document.querySelectorAll("a.carry"), function(a){ a.href = carry(a.getAttribute("href")); });
@@ -126,7 +128,7 @@ function short(d){ return MON[d.getUTCMonth()] + " " + d.getUTCDate(); }
 function monday(d){ var x = new Date(d.getTime()); x.setUTCDate(x.getUTCDate() - ((x.getUTCDay() + 6) % 7)); return x; }
 function link(href, text, cls){ var a = el("a", cls, text); a.href = href; a.target = "_blank"; a.rel = "noopener noreferrer"; return a; }
 
-// one row per researched D1/D2 school
+// one row per researched school
 var rows = Object.keys(D.researched).map(function(id){
   var r = D.researched[id], conf = D.conferences[r.confSlug] || {}, t = D.teams[r.masseyName] || {};
   var ip = (D.ipeds || {})[String(t.ipedsId)] || {}, cal = r.calendar || {}, nx = cal.next || {};
@@ -136,26 +138,26 @@ var rows = Object.keys(D.researched).map(function(id){
            jan: cal.janTerm && cal.janTerm.from ? cal.janTerm : null, src: cal.nextSource || cal.source || null,
            note: cal.nextNote || null, hand: cal.handNote && cal.note ? cal.note : null,
            spring: cal.spring && cal.spring.begins ? day(cal.spring.begins) : null, springSrc: cal.spring ? cal.spring.source : null };
-}).filter(function(x){ return x.div === "D1" || x.div === "D2"; });
+}).filter(function(x){ return DIVS.indexOf(x.div) >= 0; });
 var have = rows.filter(function(x){ return x.begins; }), miss = rows.filter(function(x){ return !x.begins; });
 
 var u = document.getElementById("updated"), cm = D.meta.calendar || {};
-u.textContent = rows.length + " schools (" + rows.filter(function(x){ return x.div === "D1"; }).length + " D1, " +
-  rows.filter(function(x){ return x.div === "D2"; }).length + " D2): " + have.length + " with a start date" +
+u.textContent = rows.length + " schools (" + DIVS.map(function(d){
+  return rows.filter(function(x){ return x.div === d; }).length + " " + d; }).join(", ") + "): " + have.length + " with a start date" +
   (miss.length ? ", " + miss.length + " without one" : "") + (cm.year ? " · " + cm.year + " calendars" : "") + ".";
 
 // histogram by week
 var weeks = {};
-have.forEach(function(x){ var k = monday(x.begins).getTime(); (weeks[k] = weeks[k] || {D1: 0, D2: 0})[x.div]++; });
+have.forEach(function(x){ var k = monday(x.begins).getTime(); (weeks[k] = weeks[k] || {FBS: 0, FCS: 0, D2: 0})[x.div]++; });
 var keys = Object.keys(weeks).map(Number).sort(function(a, b){ return a - b; });
-var max = Math.max.apply(null, keys.map(function(k){ return weeks[k].D1 + weeks[k].D2; }));
+var max = Math.max.apply(null, keys.map(function(k){ return weeks[k].FBS + weeks[k].FCS + weeks[k].D2; }));
 var hist = document.getElementById("hist");
 keys.forEach(function(k){
-  var w = weeks[k], n = w.D1 + w.D2, a = new Date(k), b = new Date(k + 6 * 864e5);
+  var w = weeks[k], n = w.FBS + w.FCS + w.D2, a = new Date(k), b = new Date(k + 6 * 864e5);
   var row = el("div", "hrow"), bar = el("div", "bar");
   row.appendChild(el("span", "wk", short(a) + " – " + short(b)));
   DIVS.forEach(function(d){ var s = el("span", d.toLowerCase()); s.style.width = (100 * w[d] / max) + "%"; bar.appendChild(s); });
-  bar.title = short(a) + " – " + short(b) + ": " + w.D1 + " D1, " + w.D2 + " D2";
+  bar.title = short(a) + " – " + short(b) + ": " + DIVS.map(function(d){ return w[d] + " " + d; }).join(", ");
   bar.setAttribute("role", "img"); bar.setAttribute("aria-label", bar.title);
   row.appendChild(bar); row.appendChild(el("span", "n", String(n)));
   hist.appendChild(row);

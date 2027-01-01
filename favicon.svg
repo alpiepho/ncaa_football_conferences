@@ -1,12 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-  <!-- volleyball: white ball, three seams curving out from the center, each with a parallel seam -->
-  <circle cx="12" cy="12" r="10" fill="#ffffff" stroke="#1f4e9c" stroke-width="2"/>
-  <g fill="none" stroke="#1f4e9c" stroke-width="1.6" stroke-linecap="round">
-    <path d="M12 12a8 8 0 0 0 8.4 4.2"/>
-    <path d="M7.4 13.6a12 12 0 0 0 8.8 6.9"/>
-    <path d="M12 12a8 8 0 0 0 -7.6 5"/>
-    <path d="M13 7.2a12 12 0 0 0 -10.6 4.2"/>
-    <path d="M12 12a8 8 0 0 0 -0.6 -9.6"/>
-    <path d="M15.8 15.3a12 12 0 0 0 1.4 -11.3"/>
+  <!-- football: brown ball tilted up to the right, white laces and end stripes -->
+  <g transform="rotate(-38 12 12)">
+    <path d="M1.2 12C4.2 6.6 8 4.9 12 4.9s7.800 1.700 10.800 7.100C19.800 17.400 16 19.100 12 19.100S4.200 17.400 1.200 12Z" fill="#8a4b20" stroke="#5a2e10" stroke-width="1"/>
+    <g fill="none" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round">
+      <path d="M8 12h8"/><path d="M9.200 10.300v3.400"/><path d="M12 10.300v3.400"/><path d="M14.800 10.300v3.400"/>
+      <path d="M5.300 8.400a8 8 0 0 1 0 7.200"/><path d="M18.700 8.400a8 8 0 0 0 0 7.200"/>
+    </g>
   </g>
 </svg>

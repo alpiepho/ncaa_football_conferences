@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="en">
-<head><script src="theme.js?v=5d44d082"></script>
+<head><script src="theme.js?v=6e3efdd9"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>MIAA School Map</title>
+<title>Mid-America Intercollegiate Athletics Association School Map</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -144,7 +144,7 @@
 </head>
 <body>
 <header class="top">
-  <h1>MIAA Map</h1>
+  <h1>Mid-America Intercollegiate Athletics Association Map</h1>
   <span class="tag">School locations, with the comparison school and home town from the settings</span>
   <nav>
     <a href="index.html" class="carry">Home</a>
@@ -154,7 +154,7 @@
 </header>
 
 <div class="layout">
-  <div id="map" role="region" aria-label="MIAA Map"></div>
+  <div id="map" role="region" aria-label="Mid-America Intercollegiate Athletics Association Map"></div>
   <aside>
     <p class="settings"><span id="summary"></span> · <a id="edit-settings" href="index.html">Edit settings</a><span id="saved-line"></span></p>
     <div class="legend" id="legend"></div>
@@ -163,8 +163,8 @@
   </aside>
 </div>
 
-<script src="data/schools.js?v=a2996a7b"></script>
-<script src="compare.js?v=a0a897c5"></script>
+<script src="data/schools.js?v=67091cc1"></script>
+<script src="compare.js?v=a6c52b4f"></script>
 <script>
 (function(){
   "use strict";
@@ -228,9 +228,9 @@
       return {
         id: s.id, team: s.masseyName, name: s.name, current: s.current, badge: num ? rank : "•", sort: num ? +rank : 99,
         city: loc.city, state: loc.state, locale: loc.locale, lat: loc.lat, lon: loc.lon,
-        rows: [["Nat'l rank", "#" + s.natRank], ["Conf. rank", s.confRank == null ? "—" : s.confRank],
+        rows: [["Record", s.record || "—"], ["Nat'l rank", "#" + s.natRank], ["Conf. rank", s.confRank == null ? "—" : s.confRank],
                ["Tuition + fees/yr", money(s.cost)], ["Total, on campus", money(s.totalCost)]].concat(campusRows(s.area, s.current), gearRows(s.gear), climateRows(s.climate), distRows(loc, s.current)),
-        links: links(s, [["niche", "Niche"], ["roster", "Roster"], ["schedule", "Schedule"], ["stats", "Stats"], ["aia", "AIA"], ["fca", "FCA"]]).concat(climateLink(s.climate), tourLink(D.teams[s.masseyName].name)),
+        links: links(s, [["niche", "Niche"], ["roster", "Roster"], ["schedule", "Schedule"], ["questionnaire", "Recruit form"], ["stats", "Stats"], ["aia", "AIA"], ["fca", "FCA"]]).concat(climateLink(s.climate), tourLink(D.teams[s.masseyName].name)),
         sub: sub
       };
   }
@@ -246,7 +246,7 @@
       if (!loc || loc.lat == null){ SAVED_MISSING.push(s.name); return null; }
       var p = s.researched ? rowPoint(s) : confPoint(s.masseyName, null, null);
       if (!s.researched) p.rows.splice(1, 0, ["Conference", D.teams[s.masseyName].conf + " (not researched yet)"]);
-      if (s.researched) p.rows[0][1] += " in " + s.division;   // Massey ranks each division separately
+      if (s.researched) p.rows[1][1] += " in " + s.division;   // Massey ranks each division separately
       p.badge = order ? String(order) : ""; p.sort = order || 0;
       return p;
     }).filter(Boolean);
@@ -268,7 +268,7 @@
       });
     }
     rows = rows.concat(campusRows(rec.area, current), gearRows(rec.gear), climateRows(rec.climate), distRows(loc, current));
-    var lk = [["Niche", t.niche || google("site:niche.com " + full)], ["Roster", google(full + " women's volleyball roster")]];
+    var lk = [["Niche", t.niche || google("site:niche.com " + full)], ["Roster", google(full + " football roster")]];
     if (current && rec.researched) lk = links(rec, [["niche", "Niche"], ["roster", "Roster"], ["schedule", "Schedule"], ["stats", "Stats"]]);
     lk = lk.concat(climateLink(rec.climate), tourLink(full));
     return {

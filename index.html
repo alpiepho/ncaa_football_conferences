@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="en">
-<head><script src="theme.js?v=5d44d082"></script>
+<head><script src="theme.js?v=6e3efdd9"></script>
 <meta charset="UTF-8">
-<title>NCAA Women's Volleyball Conferences 2026</title>
+<title>NCAA Football Schools 2026</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -100,21 +100,12 @@
     flex:1;
     min-width:0;
   }
-  /* title with the share button at its right end */
+  /* title with the help button at its right end */
   .title-row{ display:flex; align-items:flex-start; gap:10px; margin:0 0 10px; }
-  /* the help link looks like the share button next to it (a quiet button) */
+  /* the help link looks like a quiet button */
   a.help-btn{ color:var(--text-secondary); background:var(--surface-raised); border:1px solid var(--border); border-radius:6px; text-decoration:none; box-sizing:border-box; }
   a.help-btn:hover{ background:var(--surface); color:var(--text-primary); border-color:var(--text-muted); }
   .icon-btn{ flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; width:36px; height:36px; padding:0; margin-top:-4px; }
-  dialog.saved-dlg.share-dlg{ width:min(360px, calc(100vw - 32px)); }
-  .share-dlg .dlg{ align-items:stretch; }
-  /* the QR code stays dark on white in dark mode too, so every camera reads it */
-  .share-qr{ align-self:center; background:#fff; padding:12px; border-radius:8px; line-height:0; min-width:244px; min-height:244px; display:flex; align-items:center; justify-content:center; }
-  .share-qr img, .share-qr canvas{ width:220px; height:220px; image-rendering:pixelated; }
-  .share-qr .qr-msg{ line-height:1.4; font-size:13px; color:#52514e; text-align:center; max-width:200px; }
-  .share-url{ margin:0; font:13px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; color:var(--text-secondary);
-              overflow-wrap:anywhere; user-select:all; -webkit-user-select:all; text-align:center; }
-  .share-btns{ display:flex; justify-content:center; }
   .updated{ font-size:13px; color:var(--text-muted); margin:0 0 6px; }
   .updated b{ color:var(--text-secondary); font-weight:600; }
   .sub{
@@ -122,7 +113,7 @@
     margin:0 0 22px;
     max-width:700px;
   }
-  /* the intro's page links, one per line under the paragraph (OUTGOING_POSITIONS.md Part C) */
+  /* the intro's page links, one per line under the paragraph */
   .sub.intro{ margin-bottom:10px; }
   /* the intro paragraph folds into "About this site", closed by default */
   details.about{ margin:0 0 10px; max-width:700px; }
@@ -417,11 +408,8 @@
   .dlg-foot .spacer{ flex:1; }
   @media (max-width:520px){
     dialog.saved-dlg{ width:100vw; max-width:100vw; height:100dvh; max-height:100dvh; margin:0; border-radius:0; border:none; }
-    /* the share popup is small: it stays a centered card on phones */
-    dialog.saved-dlg.share-dlg{ width:calc(100vw - 32px); height:fit-content; max-height:calc(100dvh - 32px); margin:auto; border-radius:12px; border:1px solid var(--border); }
     .dlg{ height:100%; max-height:none; padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px)); }
     .dlg textarea{ min-height:0; resize:none; }
-    .share-dlg .dlg{ height:auto; }
   }
 
   /* ---------- Create list…: the filter dialog (FILTER_PLAN.md §4) ---------- */
@@ -709,33 +697,13 @@
 <header class="top">
   <div class="top-inner">
     <div class="title-row">
-      <h1>NCAA Women's Volleyball Conferences 2026</h1>
+      <h1>NCAA Football Schools 2026</h1>
       <a class="icon-btn help-btn" id="help-link" href="help.html" aria-label="How to use this site" title="How to use this site">
         <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8 1c0 1.7-2.4 2.2-2.4 3.7"/><path d="M12 17.2h.01" stroke-width="2.6"/>
         </svg>
       </a>
-      <button type="button" class="quiet icon-btn" id="share-btn" aria-haspopup="dialog" aria-label="Share this site (QR code and link)" title="Share this site">
-        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/>
-        </svg>
-      </button>
     </div>
-    <dialog class="saved-dlg share-dlg" id="share-dlg" aria-labelledby="share-dlg-title">
-      <form method="dialog" class="dlg">
-        <div class="dlg-head">
-          <h2 id="share-dlg-title">Share this site</h2>
-          <button value="cancel" class="quiet x" aria-label="Close">✕</button>
-        </div>
-        <p class="dlg-help">Scan with a phone's camera to open the site, or copy the link to send it.</p>
-        <div class="share-qr" id="share-qr" role="img" aria-label="QR code for the site's address"></div>
-        <p class="share-url" id="share-url"></p>
-        <p class="dlg-help" id="share-note">The link opens the site fresh: your settings and saved schools stay in this browser.</p>
-        <div class="share-btns">
-          <button type="button" id="share-copy">Copy link</button>
-        </div>
-      </form>
-    </dialog>
     <div class="settings-line">
       <span class="summary" id="summary" aria-live="polite"></span>
       <button type="button" id="toggle-settings" aria-haspopup="dialog" aria-controls="settings-dlg">Edit settings</button>
@@ -761,6 +729,11 @@
           <label for="f-position">Position</label>
           <select id="f-position"></select>
           <p class="hint" id="f-position-hint"></p>
+        </div>
+        <div class="field">
+          <label for="f-grad">High school graduation year</label>
+          <select id="f-grad"><option value="">Not set</option></select>
+          <p class="hint" id="f-grad-hint"></p>
         </div>
         <div class="field">
           <label for="f-majors">Majors (comma-separated)</label>
@@ -874,11 +847,11 @@
             </div>
           </details>
           <details class="fl-group" data-group="vb">
-            <summary>Volleyball <span class="fl-set"></span></summary>
+            <summary>Football <span class="fl-set"></span></summary>
             <div class="fl-row"><span class="fl-k">Division</span>
-              <label><input type="checkbox" name="fl-div" value="D1"> D1</label>
+              <label><input type="checkbox" name="fl-div" value="FBS"> FBS</label>
+              <label><input type="checkbox" name="fl-div" value="FCS"> FCS</label>
               <label><input type="checkbox" name="fl-div" value="D2"> D2</label>
-              <label><input type="checkbox" name="fl-div" value="D3"> D3</label>
               <span class="fl-note" data-like="division"></span></div>
             <div class="fl-row"><label class="fl-k" for="fl-conf">Conference</label>
               <select id="fl-conf"><option value="">Any conference</option></select></div>
@@ -954,12 +927,6 @@
             <p class="fl-help" id="fl-rs-help"></p>
             <div class="fl-row"><label class="fl-k" for="fl-confrank">Conf. rank</label>
               top <input id="fl-confrank" class="fl-num" type="text" inputmode="numeric" placeholder="any"> in its conference</div>
-            <div class="fl-row"><span class="fl-k">Openings</span>
-              <label><input type="checkbox" id="fl-openings"> <span id="fl-openings-label">a senior among the top players at my position</span></label></div>
-            <div class="fl-row"><span class="fl-k">Offense</span>
-              <label><input type="checkbox" name="fl-offense" value="5-1"> 5-1</label>
-              <label><input type="checkbox" name="fl-offense" value="6-2"> 6-2</label>
-              <label><input type="checkbox" name="fl-offense" value="split"> 3-way split</label></div>
             <div class="fl-row"><span class="fl-k">Gear</span>
               <label><input type="checkbox" name="fl-gear" value="Nike"> Nike</label>
               <label><input type="checkbox" name="fl-gear" value="Adidas"> Adidas</label>
@@ -967,9 +934,7 @@
               <label><input type="checkbox" name="fl-gear" value="New Balance"> New Balance</label>
               <label><input type="checkbox" name="fl-gear" value="other"> Other</label></div>
             <div class="fl-row"><span class="fl-k">Has</span>
-              <label><input type="checkbox" id="fl-beach"> Beach program</label>
-              <label><input type="checkbox" id="fl-faith"> AIA or FCA</label>
-              <label><input type="checkbox" id="fl-coach"> Woman on staff</label></div>
+              <label><input type="checkbox" id="fl-faith"> AIA or FCA</label></div>
           </details>
           <label class="fl-incl" id="fl-incl-row" hidden><input type="checkbox" id="fl-incl"> Include schools not researched yet
             <span>(the researched-only filters skip them)</span></label>
@@ -995,9 +960,9 @@
     </dialog>
     <nav class="jump">
       <!-- kept short so the header stays small on a phone (the keyboard covers less of Find a school's list) -->
-      <a href="#d1-other" title="Division I conferences">D1</a>
+      <a href="#fbs-other" title="FBS conferences">FBS</a>
+      <a href="#fcs-other" title="FCS conferences">FCS</a>
       <a href="#d2-other" title="Division II conferences">D2</a>
-      <a href="#d3-other" title="Division III conferences">D3</a>
       <a class="carry-link" data-href="sitemap.html" href="sitemap.html" title="Site map: every page">Site</a>
       <a class="carry-saved" data-href="saved-report.html" href="saved-report.html" target="_blank" rel="noopener" title="Report of your saved schools" hidden>Report ↗</a>
       <a class="carry-saved" data-href="saved-map.html" href="saved-map.html" target="_blank" rel="noopener" title="Map of your saved schools" hidden>Map ↗</a>
@@ -1016,46 +981,36 @@
 <div class="wrap">
   <p class="updated" id="updated"></p>
   <details class="about"><summary>About this site</summary>
-  <p class="sub intro">Every NCAA women's volleyball conference, with a map per conference and full comparison
-    reports for the conferences researched so far. Use <b>Edit settings</b> to pick a school to compare against,
-    a position, majors, and a home town; the reports and maps use them for cost, majors, and distances.
+  <p class="sub intro">Every FBS, FCS and Division II football conference, with a comparison report and a
+    map for each. Use <b>Edit settings</b> to pick a school to compare against,
+    a position, a graduation year, majors, and a home town; the reports and maps use them for cost, majors, and distances.
     Tick the box next to any school to save it to a shortlist, then copy the list from <b>Edit settings</b>
     to send it on. Settings and the list stay in this browser only. Conference and team groupings come from
     Massey Ratings.</p>
   <p class="sub intro" id="data-dates"></p>
   </details>
-  <!-- site-wide pages: add a new page here as a line, not in the paragraph above (OUTGOING_POSITIONS.md Part C) -->
+  <!-- site-wide pages: add a new page here as a line, not in the paragraph above -->
   <ul class="site-links" aria-label="More pages">
     <li><a id="researched-link" href="researched.html">Researched schools</a>
-      <span class="what">how many schools and conferences have a full report</span></li>
-    <li><span class="label">Outgoing starters</span>
-      <span class="what">D1 and D2 programs losing a starter next season, by position:</span>
-      <span class="pos-links" id="outgoing-positions"></span></li>
-    <li><span class="label">Transfer portal</span>
-      <span class="what">portal entries and commits (copied Dec 31, 7:53 AM; VB Nerd D1 Dec 31, 7:54 AM; SI D1 Dec 31, 7:53 AM), by position:</span>
-      <span class="pos-links"><a href="portal/all.html">All</a> <a href="portal/setters.html">Setters</a> <a href="portal/outside-hitters.html">Outside Hitters</a> <a href="portal/opposites.html">Opposites / Right Sides</a> <a href="portal/middle-blockers.html">Middle Blockers</a> <a href="portal/liberos.html">Liberos / DS</a> <a href="portal/d1-down.html">D1 to D2/D3</a> <a href="portal/d1-up.html">D2/D3 to D1</a></span></li>
-    <li id="repeat-line"><a href="portal/repeat.html">Repeat transfers</a>
-      <span class="what">portal players already on their second school or later (252)</span></li>
-    <li><a href="known/players.html">Known players</a>
-      <span class="what">51 marked known, and 204 more from Colorado</span></li>
-    <li><a href="coaching.html">Coaching changes</a>
-      <span class="what">23 new head coaches, 16 open jobs (D1, updated Dec 31)</span></li>
+      <span class="what">which schools have full facts, by conference</span></li>
     <li><a id="spring-link" href="spring.html">Spring start dates</a>
-      <span class="what">when classes start after fall at each researched D1 and D2 school</span></li>
-    <li><a id="hometowns-link" href="hometowns.html">Home towns</a>
-      <span class="what">a map of where a team's players come from, this season and next: UNLV</span></li>
-    <li id="graph-line"><a href="portal/graph.html">Transfer portal graph</a>
-      <span class="what">every portal move in 3D: 526 schools, 530 commits and 905 players still in the portal</span></li>
+      <span class="what">when classes start after fall at each school</span></li>
     <li><a id="help-list-link" href="help.html">How to use this site</a>
       <span class="what">settings, reports, maps, saving schools</span></li>
     <li><a id="sitemap-link" href="sitemap.html">Site map</a>
       <span class="what">every page on the site</span></li>
   </ul>
 
-  <section class="block" id="d1-other">
-    <div class="block-head"><h2>Conferences</h2><span class="tag">Division I</span></div>
-    <p class="block-desc" id="d1-other-desc"></p>
-    <div class="mini-grid" id="d1-other-grid"></div>
+  <section class="block" id="fbs-other">
+    <div class="block-head"><h2>Conferences</h2><span class="tag">Division I: FBS</span></div>
+    <p class="block-desc" id="fbs-other-desc"></p>
+    <div class="mini-grid" id="fbs-other-grid"></div>
+  </section>
+
+  <section class="block" id="fcs-other">
+    <div class="block-head"><h2>Conferences</h2><span class="tag">Division I: FCS</span></div>
+    <p class="block-desc" id="fcs-other-desc"></p>
+    <div class="mini-grid" id="fcs-other-grid"></div>
   </section>
 
   <section class="block" id="d2-other">
@@ -1064,24 +1019,18 @@
     <div class="mini-grid" id="d2-other-grid"></div>
   </section>
 
-  <section class="block" id="d3-other">
-    <div class="block-head"><h2>Conferences</h2><span class="tag">Division III</span></div>
-    <p class="block-desc" id="d3-other-desc"></p>
-    <div class="mini-grid" id="d3-other-grid"></div>
-  </section>
-
   <footer id="footer"></footer>
 </div>
 </main>
 
-<script src="data/schools.js?v=a2996a7b"></script>
-<script src="compare.js?v=a0a897c5"></script>
+<script src="data/schools.js?v=67091cc1"></script>
+<script src="compare.js?v=a6c52b4f"></script>
 <script src="data/places.js?v=9f2e48c7"></script>
 <script>
 (function(){
 "use strict";
 var D = window.SITE_DATA, C = window.Compare, PLACES = window.SITE_PLACES || [];
-var DIVS = ["D1", "D2", "D3"];
+var DIVS = ["FBS", "FCS", "D2"];
 var settings = C.load();
 var saved = C.savedLoad();   // saved schools: Massey names (SAVE_SCHOOLS.md)
 
@@ -1103,13 +1052,6 @@ function carry(href){ return C.withSettings(href, settings); }
 
 // names and school search live in compare.js, shared with the saved-list parser
 var teamName = C.displayName, teamWhere = C.teamWhere, fold = C.fold;
-
-// Same file name tools/build_site.py writes (map_slug) for conferences without a report.
-function confMapHref(div, confName){
-  var slug = confName.toLowerCase().replace(/&/g, " and ").replace(/'/g, "")
-    .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
-  return "maps/" + div.toLowerCase() + "-" + slug + "-map.html";
-}
 
 var REPORT_BY_CONF = {};   // Massey conference -> report slug
 Object.keys(D.conferences).forEach(function(slug){ REPORT_BY_CONF[D.conferences[slug].masseyConf] = slug; });
@@ -1233,6 +1175,8 @@ C.POSITIONS.forEach(function(p){
   var o = el("option", null, p[1]); o.value = p[0]; $("f-position").appendChild(o);
 });
 
+C.GRAD_YEARS.forEach(function(y){ var o = el("option", null, String(y)); o.value = y; $("f-grad").appendChild(o); });
+
 function commit(patch){
   Object.keys(patch).forEach(function(k){ settings[k] = patch[k]; });
   settings = C.save(settings);
@@ -1271,6 +1215,7 @@ typeahead($("f-home"), $("f-home-list"), searchPlaces, function(it){
   commit({home: it ? it.value : null});
 });
 $("f-position").addEventListener("change", function(){ commit({position: this.value}); });
+$("f-grad").addEventListener("change", function(){ commit({gradYear: this.value ? +this.value : null}); });
 var majorsTimer = null;
 $("f-majors").addEventListener("input", function(){
   var v = this.value;
@@ -1286,6 +1231,7 @@ $("reset").addEventListener("click", function(){
   var d = C.blank(), base = settings.school ? C.schoolRecord(settings.school) : null;
   var set = [base ? "the school to compare (" + base.name + ")" : "",
              settings.position !== d.position ? "position" : "",
+             settings.gradYear ? "graduation year" : "",
              settings.majors.trim() ? "majors" : "",
              settings.home ? "home town" : ""].filter(Boolean);
   if (set.length && !window.confirm("Clear " + set.join(", ").replace(/, ([^,]*)$/, " and $1") +
@@ -1307,7 +1253,7 @@ $("copy-link").addEventListener("click", function(){
 // links and not cleared by Reset. Single column is the default (since 2026-11-02); the box turns on
 // multiple columns. An older stored choice still counts: {single: true} stays single, and
 // {single: false} (single turned on, then off again) means multiple columns.
-var VIEW_KEY = "ncaaCompare.view.v1";
+var VIEW_KEY = "ncaaFootball.view.v1";
 function loadView(){
   try { return JSON.parse(localStorage.getItem(VIEW_KEY)) || {}; } catch (e) { return {}; }
 }
@@ -1355,41 +1301,6 @@ window.addEventListener("storage", function(e){
 // ---------------------------------------------------------------- saved schools: section + editor
 // (SAVE_SCHOOLS.md §7). The editor's text box is both the viewer and the importer.
 var dlg = $("saved-dlg"), box = $("saved-text"), checkTimer = null;
-
-// ---------------------------------------------------------------- share: QR code + link
-// The public address (copied by hand to the GitHub Pages repo); no settings in it on purpose.
-var SHARE_URL = "https://alpiepho.github.io/ncaa_volleyball_conferences/index.html";
-var QR_LIB = "https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js";
-$("share-url").textContent = SHARE_URL;
-function drawQR(){
-  var box = $("share-qr");
-  if (box.getAttribute("data-done")) return;
-  function draw(){
-    box.innerHTML = "";
-    new window.QRCode(box, { text: SHARE_URL, width: 440, height: 440, colorDark: "#000000", colorLight: "#ffffff",
-                             correctLevel: window.QRCode.CorrectLevel.M });
-    box.title = SHARE_URL;
-    box.setAttribute("data-done", "1");
-  }
-  if (window.QRCode) return draw();
-  box.innerHTML = '<span class="qr-msg">Loading QR code…</span>';
-  var sc = document.createElement("script");
-  sc.src = QR_LIB; sc.async = true;
-  sc.onload = draw;
-  sc.onerror = function(){ box.innerHTML = '<span class="qr-msg">The QR code needs an internet connection. The link below still works.</span>'; };
-  document.head.appendChild(sc);
-}
-$("share-btn").addEventListener("click", function(){ $("share-dlg").showModal(); drawQR(); });
-$("share-copy").addEventListener("click", function(){
-  var btn = this;
-  copyText(SHARE_URL, function(ok){
-    if (ok) return flash(btn, "Link copied");
-    // no clipboard here (plain http): select the address so it can be copied by hand
-    var r = document.createRange(); r.selectNodeContents($("share-url"));
-    var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
-    flash(btn, "Selected: press ⌘/Ctrl+C");
-  });
-});
 
 // clipboard when allowed (https or localhost); the caller falls back to a selected text box
 function copyText(text, then){
@@ -1595,8 +1506,8 @@ var flMajor = function(id){ return $(id).value.replace(/,/g, " ").replace(/\s+/g
   $("fl-total").textContent = Object.keys(D.teams).length.toLocaleString();
   var per = {};
   Object.keys(D.researched).forEach(function(id){ var d = D.teams[D.researched[id].masseyName].division; per[d] = (per[d] || 0) + 1; });
-  $("fl-rs-help").textContent = "From team sites and standings, for the " + Object.keys(D.researched).length + " researched schools (" +
-    DIVS.map(function(d){ return d + " " + (per[d] || 0); }).join(", ") + "). Position openings use the position in Settings. Gear counts this year's brand and an announced switch for next year.";
+  $("fl-rs-help").textContent = "From team sites and Massey, for the " + Object.keys(D.researched).length + " researched schools (" +
+    DIVS.map(function(d){ return d + " " + (per[d] || 0); }).join(", ") + "). Gear counts this year's brand and an announced switch for next year.";
   // the starting school's rows and limits, from the one table in compare.js
   C.SIMILAR_ROWS.forEach(function(r){
     var box = $("fl-sim-rows"), lab = el("label"), inp = el("input");
@@ -1650,8 +1561,8 @@ function flRead(){
     costMax: $("fl-cost").value.replace(/[$,\s]/g, ""), costBasis: flChecked("fl-basis")[0],
     distanceMax: $("fl-dist").value.replace(/[,\s]/g, ""), regions: flChecked("fl-region"), states: flStates().good,
     settings: flChecked("fl-setting"), sunnyMin: $("fl-sunny").value.trim(), julyMax: $("fl-july").value.trim(), janMin: $("fl-jan").value.trim(),
-    confRankMax: $("fl-confrank").value.trim(), openings: $("fl-openings").checked, offense: flChecked("fl-offense"), gear: flChecked("fl-gear"),
-    beach: $("fl-beach").checked, faith: $("fl-faith").checked, femaleCoach: $("fl-coach").checked,
+    confRankMax: $("fl-confrank").value.trim(), gear: flChecked("fl-gear"),
+    faith: $("fl-faith").checked,
     includeUnresearched: $("fl-incl").checked,
     similarTo: flSeed, similarLimit: $("fl-sim-limit").value,
     similarOff: flQ("fl-sim").filter(function(i){ return !i.checked; }).map(function(i){ return i.value; }),
@@ -1671,8 +1582,8 @@ function flWrite(f){
   $("fl-dist").value = v(f.distanceMax); flSetChecked("fl-region", f.regions); $("fl-states").value = f.states.join(", ");
   flSetChecked("fl-setting", f.settings);
   $("fl-sunny").value = v(f.sunnyMin); $("fl-july").value = v(f.julyMax); $("fl-jan").value = v(f.janMin);
-  $("fl-confrank").value = v(f.confRankMax); $("fl-openings").checked = f.openings; flSetChecked("fl-offense", f.offense); flSetChecked("fl-gear", f.gear);
-  $("fl-beach").checked = f.beach; $("fl-faith").checked = f.faith; $("fl-coach").checked = f.femaleCoach;
+  $("fl-confrank").value = v(f.confRankMax); flSetChecked("fl-gear", f.gear);
+  $("fl-faith").checked = f.faith;
   $("fl-incl").checked = f.includeUnresearched;
   flSetSeed(f.similarTo);
   $("fl-sim-limit").value = String(f.similarLimit); $("fl-sim-seed").checked = f.similarIncludeSeed;
@@ -1689,7 +1600,7 @@ function flGroupCounts(f){
     ac: n(flMajor("fl-major1"), flMajor("fl-major2"), f.sizes.length, f.types.length),
     cp: n(f.costMax !== null, f.distanceMax !== null, f.regions.length, f.states.length, f.settings.length),
     cl: n(f.sunnyMin !== null, f.julyMax !== null, f.janMin !== null),
-    rs: n(f.confRankMax !== null, f.openings, f.offense.length, f.gear.length, f.beach, f.faith, f.femaleCoach)
+    rs: n(f.confRankMax !== null, f.gear.length, f.faith)
   };
 }
 
@@ -1708,7 +1619,7 @@ function flRenderSeed(f, r){
     var gaps = sim.rows.filter(function(x){ return !x.has; }).map(function(x){ return x.label; });
     var other = f.divisions.some(function(d){ return d !== sim.division; });
     msg = [gaps.length ? sim.name + " has no data for: " + gaps.join(", ") + "." : "",
-           other ? "Schools in other divisions are scored without Volleyball level, since ranks only compare within a division." : ""].filter(Boolean).join(" ");
+           other ? "Schools in other divisions are scored without Football level, since ranks only compare within a division." : ""].filter(Boolean).join(" ");
   }
   note.textContent = msg; note.className = "fl-note" + (warn ? " warn" : "");
   if (sim) $("fl-sim-seed-label").textContent = "include " + sim.name + " in the list";
@@ -1788,10 +1699,7 @@ function flRender(){
   var st = flStates();
   $("fl-states-note").textContent = st.bad.length ? "Not a state code: " + st.bad.join(", ") + " (use two letters, e.g. ID)." : "";
   $("fl-states-note").className = "fl-note" + (st.bad.length ? " warn" : "");
-  // researched-only: how many there are, the position the openings filter uses, and the include box
-  var spec = C.positionSpec(settings.position);
-  $("fl-openings-label").textContent = settings.position === "S" ? "the main setter is a senior or grad student"
-    : "a senior or grad among the top " + (spec.starters > 1 ? spec.starters + " " + spec.plural.toLowerCase() : spec.one);
+  // researched-only: the include box
   $("fl-incl-row").hidden = !r.researchedOnly;
   // the count, a preview, and where the list will go
   var n = r.matches.length, c = $("fl-count"), scoring = !!(r.similar && r.similar.active);
@@ -1841,7 +1749,7 @@ function openFilters(){
   var wide = window.matchMedia && window.matchMedia("(min-width:521px)").matches, counts;
   flRender();
   counts = flGroupCounts(flLast.f);
-  // open every group on a wide screen; on a phone the starting school, the volleyball group when there
+  // open every group on a wide screen; on a phone the starting school, the football group when there
   // is no starting school, and any with filters set
   Array.prototype.forEach.call(document.querySelectorAll("#filter-form .fl-group"), function(g){
     var k = g.getAttribute("data-group");
@@ -1885,6 +1793,7 @@ function fillForm(){
   var base = settings.school ? C.schoolRecord(settings.school) : null;
   $("f-school").value = base ? base.name : "";
   $("f-position").value = settings.position;
+  $("f-grad").value = settings.gradYear || "";
   $("f-majors").value = settings.majors;
   $("f-home").value = settings.home ? settings.home.city + ", " + settings.home.state : "";
 }
@@ -1898,9 +1807,10 @@ function renderHints(){
   else if (base.researched) sh.textContent = base.division + " · " + base.masseyConf + " · full data";
   else sh.textContent = "Not researched yet: reports show its IPEDS and Massey data, with — for the rest.";
 
-  $("f-position-hint").textContent = settings.position === "S"
-    ? "Adds the setter panel and setter openings to reports."
-    : "Only Setter has extra report content for now.";
+  $("f-position-hint").textContent = "Kept for the position pages, which aren't built yet.";
+
+  $("f-grad-hint").textContent = settings.gradYear
+    ? "First college season: fall " + settings.gradYear + ". Used by the position pages, which aren't built yet." : "Optional.";
 
   var mm = $("f-majors-matches");
   mm.innerHTML = "";
@@ -1936,6 +1846,7 @@ function renderSummary(){
   var parts = [];
   parts.push(base ? ["Comparing to ", base.name] : ["No comparison school", null]);
   parts.push([C.positionName(settings.position), null]);
+  if (settings.gradYear) parts.push(["class of " + settings.gradYear, null]);
   var majors = C.matchMajors(settings.majors).map(function(m){ return m.term; });
   if (majors.length) parts.push([majors.join(", "), null]);
   if (settings.home) parts.push(["from ", settings.home.city + ", " + settings.home.state]);
@@ -1978,13 +1889,11 @@ function renderMiniCard(host, div, confName){
 
   var btns = el("div", "mini-open-row");
   var url = (D.confUrls[div] || {})[confName];
-  if (url) btns.appendChild(link("mini-open", url, "Open conference page ↗"));
+  if (url) btns.appendChild(link("mini-open", url, "Open standings ↗"));
   var slug = REPORT_BY_CONF[confName];
   if (slug){
     btns.appendChild(link("mini-open mini-open-report", carry(slug + "-report.html"), "Open report ↗"));
     btns.appendChild(link("mini-open", carry(slug + "-map.html"), "Open map ↗"));
-  } else {
-    btns.appendChild(link("mini-open", carry(confMapHref(div, confName)), "Open map ↗"));
   }
   card.appendChild(btns);
 
@@ -2003,11 +1912,13 @@ function renderMiniCard(host, div, confName){
     name.appendChild(C.markCoach(el("span", null, full), m));   // yellow new/interim coach, orange open job
     name.appendChild(el("span", "div-tag", t.division));
     name.title = full;
-    name.appendChild(el("small", null, teamWhere(m) + " · Massey #" + t.rank + (m === settings.school ? " · comparing to" : "")));
+    name.appendChild(el("small", null, teamWhere(m) + " · " + t.record + " · Massey #" + t.rank + (m === settings.school ? " · comparing to" : "")));
     label.appendChild(name);
     row.appendChild(label);
     [link("mini-link", t.niche || google("site:niche.com " + full), "Niche"),
-     link("mini-link", google(full + " women's volleyball roster"), "Roster")].forEach(function(a){
+     link("mini-link", (t.links || {}).roster || google(full + " football roster"), "Roster")].concat(
+      (t.links || {}).schedule ? [link("mini-link", t.links.schedule, "Schedule")] : [],
+      (t.links || {}).questionnaire ? [link("mini-link", t.links.questionnaire, "Recruit form")] : []).forEach(function(a){
       autoSave(a, m);
       row.appendChild(a);
     });
@@ -2056,7 +1967,7 @@ function renderCards(){
     var total = confs.reduce(function(n, c){ return n + TEAMS_BY_CONF[div][c].length; }, 0);
     var withReport = confs.filter(function(c){ return REPORT_BY_CONF[c]; }).length;
     $(lc + "-other-desc").textContent = confs.length + " conferences, " + total + " teams" +
-      (withReport ? " — " + withReport + " with a full report (Open report on its card)." : " — no full reports for these yet.");
+      ". Each card has the conference's report and map.";
     var mg = $(lc + "-other-grid");
     mg.innerHTML = "";
     confs.forEach(function(c){ renderMiniCard(mg, div, c); });
@@ -2074,27 +1985,22 @@ function niceTime(hm){
   return (h % 12 || 12) + ":" + m + (h < 12 ? " AM" : " PM");
 }
 function renderUpdated(){
-  var confs = Object.keys(D.conferences).map(function(k){ return D.conferences[k]; });
-  var dates = [D.meta.masseyPulled].concat(confs.map(function(c){ return c.statsDate || c.dataDate; })).filter(Boolean).sort();
+  var dates = [D.meta.masseyPulled];
   var built = D.meta.built;
   if (!built && !dates.length) return;
   var u = $("updated");
   u.appendChild(document.createTextNode("Last updated "));
   u.appendChild(el("b", null, built ? niceDate(built.slice(0, 10)) + " at " + niceTime(built.slice(11)) : niceDate(dates[dates.length - 1])));
-  var pulls = confs.map(function(c){ return c.dataDate; }).filter(Boolean).sort();
-  var parts = [];
-  if (dates.length) parts.push("Massey ranks and in-season stats as of " + niceDate(dates[dates.length - 1]));
-  if (pulls.length) parts.push("Niche grades and coaching staffs " +
-    (pulls[0] === pulls[pulls.length - 1] ? "from " + niceDate(pulls[0]) : "pulled " + niceDate(pulls[0]).replace(pulls[0].slice(0, 4) === pulls[pulls.length - 1].slice(0, 4) ? /, \d{4}$/ : /$^/, "") +
-      " – " + niceDate(pulls[pulls.length - 1])));
-  if (parts.length) $("data-dates").textContent = parts.join("; ").replace(/^./, function(c){ return c.toUpperCase(); }) + ".";
+  var n = D.meta.nicheRead;
+  $("data-dates").textContent = "Massey ranks and records as of " + niceDate(D.meta.masseyPulled) + " (games through " + D.meta.masseyThrough +
+    "); Niche grades read " + niceDate(n[0]) + " – " + niceDate(n[1]) + ".";
 }
 
 function renderFooter(){
   var m = D.meta;
   $("footer").textContent = "Massey Ratings snapshot " + m.masseyPulled + " · IPEDS " + m.ipedsYear +
     " directory and completions, " + m.ipedsCostYear + "-" + String(+m.ipedsCostYear + 1).slice(2) +
-    " tuition · " + Object.keys(D.researched).length + " schools researched in " +
+    " tuition · " + Object.keys(D.researched).length + " of " + Object.keys(D.teams).length + " schools with full facts, in " +
     Object.keys(D.conferences).length + " conferences.";
 }
 
@@ -2159,18 +2065,9 @@ C.onSavedChange(function(list){ saved = list; refreshSaved(); measureHeader(); }
 
 $("researched-link").href = carry("researched.html");
 $("help-link").href = carry("help.html");
-$("hometowns-link").href = carry("hometowns.html");
 $("help-list-link").href = carry("help.html");
 $("spring-link").href = carry("spring.html");
 $("sitemap-link").href = carry("sitemap.html");
-// every position's outgoing page, on the "Outgoing starters" line (OUTGOING_POSITIONS.md)
-["S", "OH", "OPP", "MB", "L"].forEach(function(code){
-  var a = document.createElement("a");
-  a.textContent = code === "S" ? "Setters" : code === "L" ? "L/DS" : code;
-  a.title = "Outgoing " + (code === "S" ? "setters" : C.positionSpec(code).plural.toLowerCase());
-  a.href = carry(C.OUTGOING_PAGES[code]);
-  $("outgoing-positions").appendChild(a);
-});
 // saved report/map links carry the current settings (set again whenever the settings line redraws)
 function carrySaved(){
   Array.prototype.forEach.call(document.querySelectorAll("a.carry-saved, a.carry-link"), function(a){ a.href = carry(a.getAttribute("data-href")); });

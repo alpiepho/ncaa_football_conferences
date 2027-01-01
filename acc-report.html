@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><script src="theme.js?v=5d44d082"></script><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<!doctype html><html lang="en"><head><script src="theme.js?v=6e3efdd9"></script><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <title>Atlantic Coast Conference Scouting Report</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
@@ -267,37 +267,14 @@
     color:var(--series-1);
   }
 
-  /* stat / setter cards */
-  .cardgrid{display:grid; grid-template-columns:repeat(3, 1fr); gap:12px;}
-  @media (max-width:760px){ .cardgrid{grid-template-columns:repeat(2,1fr);} }
-  @media (max-width:480px){ .cardgrid{grid-template-columns:1fr;} }
-  .setcard{
-    background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:14px;
-    display:flex; flex-direction:column; gap:8px;
-  }
-  .setcard.current{border-style:dashed;}
-  .setcard:target{outline:2px solid var(--series-1); outline-offset:2px;}
-  .setcard .school{font-size:13px; font-weight:700; color:var(--text-primary);}
-  .setcard .school .region{font-weight:500; color:var(--text-muted); font-size:11px; display:block; margin-top:1px;}
-  .setcard .setter{display:flex; align-items:baseline; gap:6px; margin-top:2px;}
-  .setcard .setter .jersey{
-    font-family:"Work Sans"; font-weight:700; font-size:11px; color:var(--text-secondary);
-    border:1px solid var(--border); border-radius:4px; padding:1px 5px;
-  }
-  .setcard .setter .sname{font-weight:600; font-size:13.5px;}
-  .setcard .meta{display:flex; justify-content:space-between; align-items:center; margin-top:6px;}
-  .setcard .assists{font-size:20px; font-weight:700; font-family:"Work Sans";}
-  .setcard .assists .lbl{display:block; font-size:10.5px; font-weight:500; color:var(--text-muted); text-transform:uppercase; letter-spacing:.04em;}
   .pill{
     font-size:11px; font-weight:700; padding:3px 8px; border-radius:999px;
     border:1px solid var(--border); color:var(--text-secondary); white-space:nowrap;
   }
-  .ret-tag{font-size:11px; color:var(--text-muted); margin-top:2px;}
   .portal-mark{font-size:10.5px; font-weight:700; color:#c2410c; text-decoration:none; border:1px solid currentColor;
                border-radius:999px; padding:0 6px; margin-left:2px; white-space:nowrap;}
   .portal-mark.commit{color:var(--good, #15803d);}
   .portal-mark.wd{color:var(--text-muted); font-weight:600;}
-  .portal-in{margin-top:6px; color:var(--text-secondary, inherit);}
 
   /* source links */
   a.srclink{color:var(--series-1); text-decoration:none; font-weight:600;}
@@ -403,7 +380,7 @@
   .settings-line a{color:var(--series-1); font-weight:600; text-decoration:none; white-space:nowrap;}
   .settings-line a:hover{text-decoration:underline;}
   .flag.info{background:var(--grid); color:var(--text-secondary);}
-  /* a positive fact (Female coach "Yes"; AIA/FCA listed) reads green like Good; "No" / "na" stays grey */
+  /* a positive fact (AIA/FCA listed) reads green like Good; "No" / "na" stays grey */
   .flag.info.yes{background:color-mix(in srgb, var(--status-good) 14%, var(--surface)); color:var(--status-good);}
   .nolink{color:var(--text-secondary);}
   .partial-note{font-size:12.5px; color:var(--text-muted); font-style:italic;}
@@ -434,7 +411,7 @@
     table.flags th, table.flags td{padding:5px 3px;}
     table.flags td.school, .flag-detail{white-space:normal;}
     .flag{min-width:0; padding:2px 4px; font-size:9.5px;}
-    .barrow, tr, .setcard, .profile{break-inside:avoid;}
+    .barrow, tr, .profile{break-inside:avoid;}
     .panel-head{break-after:avoid;}
     .tt{display:none;}
   }
@@ -446,7 +423,7 @@
   <div class="top-inner">
     <div class="brand">
       <h1>Scouting Report</h1>
-      <span class="tag">Full Atlantic Coast Conference, built on real pulled data</span>
+      <span class="tag">Every Atlantic Coast Conference football program</span>
     </div>
     <div class="settings-line"><span id="summary"></span><a id="edit-settings" href="index.html">Edit settings</a></div>
     <nav class="chips" aria-label="Jump to section">
@@ -455,29 +432,24 @@
       <a href="#rank">02 Ranking</a>
       <a href="#cost">03 Cost</a>
       <a href="#earnings">04 Earnings</a>
-      <a id="nav-setters" href="#setters">05 Setters</a>
       <a href="#flags">06 Flags</a>
       <a href="#profile">07 Profile</a>
       <a href="#spirit">08 Spirit</a>
       <a href="#flights">09 Flights</a>
       <a id="map-link" href="acc-map.html" target="_blank" rel="noopener">10 Map ↗</a>
-      <a id="beach-link" href="acc-beach.html" target="_blank" rel="noopener">11 Beach ↗</a>
     </nav>
   </div>
 </header>
 
 <main class="wrap">
   <div class="intro">
-    <div class="kicker">Conference comparison — Atlantic Coast Conference</div>
+    <div class="kicker">Conference comparison — Atlantic Coast Conference (FBS)</div>
     <h2 class="page-title" id="headline"></h2>
     <details class="about"><summary>About this report: what's in it, data dates, sources</summary>
     <ul class="intro-list" id="introList">
-      <li>Sources: Niche, Massey Ratings, the conference's own standings page, WICHE's WUE savings finder, IPEDS, and each school's own athletics site. Full pull log in <code>data/2026/logs/ACC_RESULTS.md</code>.</li>
-      <li>Stanford and California are the only members in a WICHE state; neither is on WICHE's WUE list (Stanford is private).</li>
-      <li>National ranks are from the Massey snapshot of Oct 25, 2026; conference standings, setters, and coaching staffs were pulled Oct 31, 2026.</li>
-      <li>Stats for Clemson, Georgia Tech, Notre Dame, Virginia, Virginia Tech, Miami, and Stanford come from the ACC's own team-stats pages (theacc.com/teamstats.aspx): their athletics sites show no 2026 player stats to scripts.</li>
+      <li>Sources: Niche, Massey Ratings, WICHE's WUE savings finder, IPEDS, the College Scorecard, and each school's own athletics site.</li>
     </ul>
-    <div class="mock-note"><span class="dot" aria-hidden="true"></span> Ranks, standings, and setter stats as of Nov 29, 2026; Niche grades and coaching staffs as of Oct 31, 2026; costs and majors refreshed from IPEDS on Oct 22, 2026. Links marked <span style="color:var(--series-1); font-weight:600;">↗</span> open the live source page in a new tab.</div>
+    <div class="mock-note"><span class="dot" aria-hidden="true"></span> Ranks and records as of Jan 1, 2027; Niche grades read Oct 6, 2026 to Nov 30, 2026; costs and majors refreshed from IPEDS on Oct 22, 2026. Links marked <span style="color:var(--series-1); font-weight:600;">↗</span> open the live source page in a new tab.</div>
     </details>
   </div>
 
@@ -499,10 +471,9 @@
     </div>
     <ul class="sources-note">
       <li>School name links to its Niche.com profile.</li>
-      <li>Conference links to that conference's live volleyball standings.</li>
+      <li>Conference links to its page on Massey Ratings, with this season's standings.</li>
       <li>National rank links to Massey Ratings.</li>
-      <li><strong>Rankings data as of Nov 29, 2026:</strong> national rank from Massey Ratings, conference rank from the conference's standings page, both pulled that day.</li>
-      <li><strong>Sched / Roster / Stats</strong> link to the team's own athletics site.</li>
+      <li><strong>Rankings data as of Jan 1, 2027:</strong> national rank is Massey's within the level (FBS, FCS or D2); conference rank is the school's place among its conference by that rank, not the standings.</li>
       <li>Academics, Athletics, Campus, and Diversity are real Niche letter grades.</li>
       <li>Composite is computed from those grades plus cost and national rank, using the formula in <code>IDEAS.md</code> §6 with the default weights (25/30/15/20/10). Cost depends on the settings, so the composite does too.</li>
       <li>Campus and Diversity stand in for Facilities and Culture fit, since no source measures those two directly.</li>
@@ -539,7 +510,7 @@
           <span class="item" id="costLegendEst" hidden><span class="swatch living est"></span>Estimated (state median; the school doesn't report it)</span>
         </div>
         <div id="costChart"></div>
-        <figcaption>Total cost per year living on campus, sticker price before aid. The solid part is tuition + fees at the rate that would apply for the home town and majors in the settings (in-state, WUE, or private); the lighter part adds on-campus food and housing, books, and other expenses. WUE is shown under each program's rules for transfer students; first-year students may qualify at more schools. Hover or tap a bar for the breakdown (tap elsewhere to close). IPEDS 2024-25, the latest federal data; a school's own site may show this year's rate.</figcaption>
+        <figcaption>Total cost per year living on campus, sticker price before aid. The solid part is tuition + fees at the rate that would apply for the home town and majors in the settings (in-state, WUE, or private); the lighter part adds on-campus food and housing, books, and other expenses. WUE is shown under each program's rules for first-year students; most ask for a minimum high school GPA and some have early deadlines or limited places (see the profile card), so it isn't guaranteed. Hover or tap a bar for the breakdown (tap elsewhere to close). IPEDS 2024-25, the latest federal data; a school's own site may show this year's rate.</figcaption>
       </figure>
       <details class="tview">
         <summary>View as table</summary>
@@ -563,16 +534,9 @@
     </div>
   </section>
 
-  <section class="panel" id="setters">
-    <div class="panel-head"><span class="idx">05</span><h2 id="pos-title">Setter &amp; offense snapshot</h2></div>
-    <p class="question" id="pos-question">Who's actually playing setter, how is the offense run (5-1 vs. 6-2), and how likely is that setter to still be there by <span class="target-year"></span>?</p>
-    <div class="cardgrid" id="setterCards"></div>
-    <p class="question" style="margin-top:14px;" id="pos-foot">5-1: one setter runs the offense full-time. 6-2: two setters rotate, splitting assists roughly evenly.</p>
-  </section>
-
   <section class="panel" id="flags">
     <div class="panel-head"><span class="idx">06</span><h2>Flags</h2></div>
-    <p class="question">Which schools miss a listed major or cost too much? Majors, cost, and beach are rated; Female coach and AIA/FCA are listed as facts.</p>
+    <p class="question">Which schools miss a listed major or cost too much? Majors and cost are rated; AIA/FCA is listed as a fact.</p>
     <div class="card scroll-x">
       <table class="flags" id="flagsTable">
         <thead>
@@ -629,17 +593,15 @@
   </section>
 
   <footer class="endnote">
-    <b>How this page works:</b> the school facts were pulled on the dates above (log: <code>data/2026/logs/ACC_RESULTS.md</code>). The comparison row, costs, flags, distances, and majors are computed in your browser from the settings (Edit settings, at the top), which are saved only in this browser. Built by <code>tools/build_site.py</code>.
+    <b>How this page works:</b> the school facts were pulled on the dates above The comparison row, costs, flags, distances, and majors are computed in your browser from the settings (Edit settings, at the top), which are saved only in this browser. Built by <code>tools/build_site.py</code>.
   </footer>
 </main>
 
 <div class="tt" id="tooltip" role="tooltip"></div>
 
-<script src="data/schools.js?v=a2996a7b"></script>
-<script src="data/history.js"></script>
-<script src="data/flights.js?v=82ec6877"></script>
-<script src="data/portal.js?v=3afc50b8"></script>
-<script src="compare.js?v=a0a897c5"></script>
+<script src="data/schools.js?v=67091cc1"></script>
+<script src="data/flights.js?v=3160529b"></script>
+<script src="compare.js?v=a6c52b4f"></script>
 <script>
 (function(){
   "use strict";
@@ -649,51 +611,16 @@
   // Every row, cost, flag, and comparison is computed here from SITE_DATA and
   // the viewer's settings (compare.js). Source: tools/site/report_template.html.
   var C = window.Compare, D = window.SITE_DATA;
-  // transfer portal marks for panel 05 (data/portal.js, written only by a personal build; PORTAL_PLAN.md)
-  var PORTAL_IN = window.SITE_PORTAL_IN || null;
-  // "Committed here (portal): Name (S) from School; ...": players committed to this school, at the foot of its 05 card
-  function portalIncoming(s){
-    var list = PORTAL_IN && PORTAL_IN[s.id];
-    if (!list || !list.length) return null;
-    var d = document.createElement("div"); d.className = "ret-tag portal-in";
-    var b = document.createElement("a"); b.href = "portal/all.html"; b.target = "_blank"; b.rel = "noopener";
-    b.className = "portal-mark commit"; b.textContent = "committed here"; b.title = "Transfer portal commits to this school (personal portal pages)";
-    d.appendChild(b);
-    d.appendChild(document.createTextNode(" " + list.map(function(p){
-      return p.name + (p.pos ? " (" + p.pos + ")" : "") + (p.from ? " from " + p.from : "");
-    }).join("; ")));
-    return d;
-  }
-  function portalMark(s, name){ return C.portalMark(s.id, name); }   // compare.js (shared with the outgoing pages)
   var SLUG = "acc";
   // "saved": the saved-schools report (SAVE_SCHOOLS.md) — rows come from the saved list in this
   // browser, each school with its own conference, instead of one conference's members
   var SAVED = SLUG === "saved";
-  // each school's beach comparison page: its own conference's in the saved report
-  function beachHref(s){ return SAVED ? (s && s.confSlug ? s.confSlug + "-beach.html" : "") : CONFIG.beachHref; }
   var CONF = SAVED ? { division: null, short: "saved", memberName: "saved schools", schools: [] } : D.conferences[SLUG];
   var settings = C.load();
-  // a #setters-<id> link (outgoing-setters.html): land on that school's card once the page has its final layout
-  window.addEventListener("load", function(){
-    var t = /^#(setters-[A-Za-z0-9_-]+)$/.exec(location.hash);
-    var card = t && document.getElementById(t[1]);
-    if (card) card.scrollIntoView({block: "center"});
-  });
-  // links carry the stored settings, never a one-visit position override
-  var STORED = settings;
-  // ?pos=S (outgoing-setters.html, OUTGOING_POSITIONS.md §6): panel 05 shows that position for this
-  // visit only; the stored settings keep their own
-  var POS_VISIT = (/[?&]pos=(S|OH|OPP|MB|L)(?:&|$)/.exec(location.search) || [])[1] || null;
-  if (POS_VISIT && POS_VISIT !== settings.position) settings = Object.assign({}, settings, {position: POS_VISIT});
-  else POS_VISIT = null;
   // a settings link pasted into an open report changes only the hash
   window.addEventListener("hashchange", function(){ if (C.fromHash()){ C.load(); location.reload(); } });
   var MAJORS = C.matchMajors(settings.majors);
   var BASE = settings.school ? C.schoolRecord(settings.school) : null;
-  var SETTER = settings.position === "S";
-  // any other position: its own panel 05 (OTHER_POSITIONS.md), from each school's roster players
-  var POS = C.positionSpec(settings.position);
-  var TARGET = C.targetYear();
   var WUE_URL = "https://www.wiche.edu/tuition-savings/wue/wue-list-of-schools/";
   var AIA_URL = "https://athletesinaction.org/campus/campus-list/";
   var FCA_URL = "https://www.fca.org/quick-links/local-staff-websites";
@@ -703,13 +630,12 @@
   Object.keys(D.conferences).forEach(function(k){ STANDINGS[D.conferences[k].memberName] = D.conferences[k].standingsUrl; });
   var CONFIG = {
     home: settings.home, weights: C.DEFAULTS.weights, flagCols: C.flagCols(MAJORS),
-    currentName: BASE ? BASE.name : null, beachHref: "acc-beach.html", faithShort: "AIA"
+    currentName: BASE ? BASE.name : null, faithShort: "AIA"
   };
-  var BEACH = SAVED || !!CONFIG.beachHref;   // beach rows and links (per school in the saved report)
   var HOME = CONFIG.home;
   var milesBetween = C.milesBetween;
-  function masseyUrl(s){ return "https://masseyratings.com/cvol/ncaa-" + (s.division || CONF.division).toLowerCase() + "/ratings"; }
-  function carry(href){ return C.withSettings(href, STORED); }
+  function masseyUrl(s){ return "https://masseyratings.com/cf/" + {FBS: "fbs", FCS: "fcs", D2: "ncaa-d2"}[s.division || CONF.division] + "/ratings"; }
+  function carry(href){ return C.withSettings(href, settings); }
   function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
   // cost basis plus the WUE footnotes (D9)
   // living-cost lines for the hover and profile card: where a part came from when it isn't the
@@ -793,14 +719,14 @@
     var minCost = Math.min.apply(null, costs), maxCost = Math.max.apply(null, costs);
 
     scored.forEach(function(s){
-      var volleyballScore = 100 * (maxRank - s.natRank) / (maxRank - minRank);
+      var footballScore = 100 * (maxRank - s.natRank) / (maxRank - minRank);
       var affordScore = 100 * (maxCost - s.cost) / (maxCost - minCost);
       // Niche shows some grades as "unavailable" (stored null: Hillsdale's athletics, some PSAC branch campuses'
-      // academics). Athletics is then the volleyball rank alone, culture the grade it has; a part with no grade at
+      // academics). Athletics is then the football rank alone, culture the grade it has; a part with no grade at
       // all is left out of the composite and the other weights scaled up (below)
       var academics = gradeNum(s.niche.academics);
       var athleticsGrade = gradeNum(s.niche.athletics);
-      var athletics = athleticsGrade == null ? volleyballScore : 0.7 * volleyballScore + 0.3 * athleticsGrade;
+      var athletics = athleticsGrade == null ? footballScore : 0.7 * footballScore + 0.3 * athleticsGrade;
       var facilities = gradeNum(s.niche.campus); // proxy only — see TEST_LINKS.md
       var cult = [gradeNum(s.niche.diversity), gradeNum(s.niche.campus)].filter(function(v){ return v != null; });
       var culture = cult.length ? cult.reduce(function(a, b){ return a + b; }, 0) / cult.length : undefined; // proxy only
@@ -922,43 +848,22 @@
 
   // ================= settings-dependent text =================
   (function(){
-    function a_or_an(w){ return /^[AEIOU]/i.test(w) || /^RMAC/.test(w) ? "an" : "a"; }
+    function a_or_an(w){ return /^[AEIOU]/i.test(w) || /^(RMAC|NEC|SEC|MVFC)\b/.test(w) ? "an" : "a"; }
     function list(items){ return C.join(items.map(esc)); }
     var cands = schools.filter(function(s){ return !s.current; }), n = cands.length;
     var members = SAVED ? cands.length : CONF.schools.length;
     var baseConf = BASE ? (BASE.confSlug ? D.conferences[BASE.confSlug].memberName : BASE.masseyConf) : null;
 
     document.title = document.title;  // set by the build
-    document.getElementById("summary").textContent = C.summary(settings) + (POS_VISIT ? " (this page only)" : "") + " · ";
+    document.getElementById("summary").textContent = C.summary(settings) + " · ";
     ["edit-settings", "home-link"].forEach(function(id){ document.getElementById(id).href = carry("index.html"); });
     document.getElementById("map-link").href = carry(document.getElementById("map-link").getAttribute("href"));
-    if (CONFIG.beachHref) document.getElementById("beach-link").href = carry(CONFIG.beachHref);
-    else document.getElementById("beach-link").hidden = true;   // saved report: beach links are per school
     document.getElementById("headline").textContent = SAVED
       ? C.savedName() + ": " + members + " saved school" + (members === 1 ? "" : "s") + (BASE ? ", compared to " + BASE.name : "")
       : "All " + members + " " + CONF.short + " schools" + (BASE ? ", compared to " + BASE.name : "");
     document.getElementById("mainCaption").textContent = BASE ? "Comparison of schools against " + BASE.name : "Comparison of schools";
     if (BASE) document.getElementById("legendCurrent").textContent = BASE.name + " (comparing to)";
     else document.getElementById("legendBase").hidden = true;
-    Array.prototype.forEach.call(document.querySelectorAll(".target-year"), function(e){ e.textContent = TARGET; });
-    if (POS){
-      document.getElementById("nav-setters").textContent = "05 " + POS.plural;
-      document.getElementById("pos-title").textContent = POS.plural + " snapshot";
-      document.getElementById("pos-question").innerHTML = "Who plays " + esc(POS.one) + " at each school, ordered by " +
-        esc(POS.statLabel.toLowerCase()) + ", and who is likely to still be there by <span class=\"target-year\">" + TARGET + "</span>?";
-      var dates = {};
-      schools.forEach(function(s){ var c = s.confSlug && D.conferences[s.confSlug]; if (c && c.playersDate) dates[c.playersDate] = true; });
-      document.getElementById("pos-foot").textContent = "Every player the current roster lists at " + POS.one +
-        " (a two-position player such as OH/RS appears under both). " + {
-          k: "Ordered by kills; hitting % = (kills − errors) ÷ attempts.",
-          blk: "Ordered by total blocks (solo blocks + ½ of block assists, the NCAA count).",
-          dig: "Ordered by digs."
-        }[POS.sort] + " Players not on the stats page yet are listed last. Season stats as of " +
-        (Object.keys(dates).sort().map(niceDate).join(", ") || "the conference's pull") + ".";
-    } else if (!SETTER){
-      document.getElementById("setters").hidden = true;
-      document.getElementById("nav-setters").hidden = true;
-    }
 
     // intro: these bullets go around the build's static ones (sources, conference facts)
     var before = [], after = [];
@@ -977,20 +882,25 @@
           "location), with — for the rest and no composite score.");
         var divs = {}; schools.forEach(function(s){ divs[s.division] = true; });
         if (Object.keys(divs).length > 1) before.push("These schools span " + Object.keys(divs).sort().join(" and ") + ". Massey ranks each " +
-          "division separately, so a national rank (and the athletics part of the composite) isn't comparable across divisions.");
+          "level separately, so a national rank (and the athletics part of the composite) isn't comparable across levels.");
       }
     } else if (!BASE){
-      before.push("All " + members + " " + esc(CONF.short) + " women's volleyball programs. Pick a school to compare under " +
+      before.push("All " + members + " " + esc(CONF.short) + " football programs. Pick a school to compare under " +
         '<a class="srclink" href="' + esc(carry("index.html")) + '">Edit settings</a> to add it as a baseline row.');
     } else if (BASE.confSlug === SLUG){
-      before.push("This is " + esc(BASE.name) + "'s own conference: all " + members + " " + esc(CONF.short) + " women's volleyball programs.");
+      before.push("This is " + esc(BASE.name) + "'s own conference: all " + members + " " + esc(CONF.short) + " football programs.");
     } else {
       before.push(esc(BASE.name) + " is not " + a_or_an(CONF.memberName) + " " + esc(CONF.memberName) +
-        " volleyball member; its conference is " + esc(baseConf) + ". This is a \"what if\" comparison.");
+        " football member; its conference is " + esc(baseConf) + ". This is a \"what if\" comparison.");
       if (BASE.division !== CONF.division){
-        before.push(esc(BASE.name) + " plays " + BASE.division + ", so this compares programs in different divisions, " +
-          "whose NCAA rules differ, not just different conferences.");
+        before.push(esc(BASE.name) + " plays " + BASE.division + ", so this compares programs at different levels, " +
+          "with different scholarship and roster rules, not just different conferences.");
       }
+    }
+    if (!SAVED){
+      var bare = cands.filter(function(s){ return !s.researched; });
+      if (bare.length) before.push(list(bare.map(function(s){ return s.name; })) + (bare.length === 1 ? " hasn't" : " haven't") +
+        " been researched yet: cost, majors, rank and location only, with — for the rest and no composite score.");
     }
     if (BASE && !BASE.researched && !(SAVED && !members)){
       before.push(esc(BASE.name) + " hasn't been researched yet, so its row shows only IPEDS and Massey data " +
@@ -1025,24 +935,6 @@
     after.push(parts.join(" "));
     if (BASE) after.push(esc(BASE.name) + " is shown at its sticker price for a fair comparison; actual aid varies.");
 
-    if (POS){
-      var popen = C.positionOpenings(schools, settings.position);
-      if (popen.length){
-        after.push("<strong>" + esc(POS.one.charAt(0).toUpperCase() + POS.one.slice(1)) + " openings for " + TARGET + ":</strong> " +
-          (POS.starters > 1 ? "one of the top " + POS.starters + " by " + esc(POS.statLabel.toLowerCase()) : "the top " + esc(POS.one) + " by " + esc(POS.statLabel.toLowerCase())) +
-          " is a senior or grad student at " + C.join(popen.map(function(x){
-            return esc(x.row.name) + " (" + x.leaving.map(function(p){ return esc(p.name) + ", " + esc(p.cls); }).join("; ") + ")";
-          })) + ".");
-      }
-    }
-    if (SETTER){
-      var opens = C.setterOpenings(schools);
-      if (opens.length){
-        after.push("<strong>Setter openings for " + TARGET + ":</strong> the primary setter is a senior or grad student at " +
-          C.join(opens.map(function(s){ return esc(s.name) + " (" + esc(s.setter.cls) + ")"; })) + ".");
-      }
-    }
-
     var ul = document.getElementById("introList"), first = ul.firstChild;
     function li(html){ var e = document.createElement("li"); e.innerHTML = html; return e; }
     before.forEach(function(h){ ul.insertBefore(li(h), first); });
@@ -1059,27 +951,13 @@
     }
     var b = C.DEFAULTS.budget;
     notes.push("Affordability uses the rate that would apply: in-state for a public school in the home town's state, " +
-      "WUE where the school's WUE program takes transfers and covers at least one listed major, otherwise out-of-state; " +
+      "WUE where the school takes part and its WUE program covers at least one listed major, otherwise out-of-state; " +
       "private schools at their flat rate. In-state, out-of-state, and private prices are IPEDS 2024-25 tuition + fees; WUE rates are " +
-      '<a class="srclink" href="' + WUE_URL + '" target="_blank" rel="noopener noreferrer">WICHE\'s own</a>. ' +
-      "WUE is shown under each program's rules for transfer students; first-year students may qualify at more schools. " +
+      '<a class="srclink" href="' + WUE_URL + '" target="_blank" rel="noopener noreferrer">WICHE\'s own</a> for 2026-27, tuition only (fees are extra). ' +
+      "WUE is shown under each program's rules for first-year students; most ask for a minimum high school GPA and some have early deadlines or limited places (see the profile card), so it isn't guaranteed. " +
       "Good = " + fmtMoney(b.goodAtOrBelow).replace(".0K", "K") + " or less (or a public school in the home state); Watch = up to " +
       fmtMoney(b.watchAtOrBelow).replace(".0K", "K") + "; Dealbreaker above that.");
     if (BASE) notes.push(esc(BASE.name) + " is shown at its sticker price too, for a fair comparison; actual aid varies.");
-    var fc = cands.filter(function(s){ return s.flagDetail.coach === "Yes"; }).length;
-    notes.push("Female coach comes from each team's own roster/coaches page: \"Yes\" means at least one coach with a clearly female " +
-      "first name was found, judging by name alone (not verified by bio or pronouns). " + fc + " of " + n + ".");
-    var prog = cands.filter(function(s){ return s.beach && s.beach.program; });
-    var cross = prog.filter(function(s){ return s.beach.share !== "none"; });
-    var todo = cands.filter(function(s){ return !s.beach; }).map(function(s){ return s.name; });
-    notes.push("Beach volleyball: whether the school has an NCAA women's beach team, and how many of its fall court players were also " +
-      "on its spring beach roster (both from the school's athletics site; same first and last name plus the same hometown). " +
-      "Good = Most (at least half the court roster) or Some; Watch = Separate team (a beach program, but none of its court players on it) or no program. " +
-      prog.length + " of " + n + " have a program; court players crossed over at " + cross.length +
-      (cross.length ? ": " + C.join(cross.map(function(s){ return esc(s.name) + " (" + esc(s.flagDetail.beach) + ")"; })) : "") + ". " +
-      (todo.length ? "Not researched: " + list(todo) + ". " : "") +
-      (SAVED ? "Each school's card links to its conference's roster comparison."
-             : '<a class="srclink" href="' + esc(carry(CONFIG.beachHref)) + '" target="_blank" rel="noopener">Compare the rosters</a>.'));
     var aia = cands.filter(function(s){ return /AIA/.test(s.flagDetail.aia); }).map(function(s){ return s.name; });
     var fca = cands.filter(function(s){ return /FCA/.test(s.flagDetail.aia); }).map(function(s){ return s.name; });
     notes.push("AIA/FCA: two Christian athlete ministries. <b>AIA</b> (Athletes in Action) is checked against its official campus list at " +
@@ -1305,141 +1183,6 @@
     });
   })();
 
-  // ================= 05 setter cards =================
-  (function(){
-    var host = document.getElementById("setterCards");
-    if(POS){ positionCards(host); return; }
-    if(!SETTER) return;
-    function retTag(cls){
-      // NCAA eligibility is a flat 5 years to use 5 seasons — no redshirt
-      // exemption to account for. Only a listed 5th-year/graduate season
-      // means eligibility is actually used up.
-      if(C.finalSeason(cls)) return "Final season of eligibility — likely done after " + (TARGET - 1);
-      return "5-in-5 eligibility — likely returning in " + TARGET;
-    }
-    byComposite.forEach(function(s){
-      var card = document.createElement("div");
-      card.className = "setcard" + (s.current ? " current" : "");
-      card.id = "setters-" + s.id;   // outgoing-setters.html links here
-
-      var school = document.createElement("div"); school.className = "school";
-      school.appendChild(profileLink(s));
-      if (s.current) school.appendChild(document.createTextNode(" · comparing to"));
-      var region = document.createElement("span"); region.className="region"; region.textContent = s.conf;
-      school.appendChild(region);
-      card.appendChild(school);
-
-      (s.setters || []).forEach(function(st){
-        if(!st) return;
-        var row = document.createElement("div"); row.className = "setter";
-        var jersey = document.createElement("span"); jersey.className="jersey"; jersey.textContent = "#" + st.jersey;
-        var sname = document.createElement("span"); sname.className="sname"; sname.textContent = st.name || "";   // null = not stored (D13): jersey and class only
-        var cls = document.createElement("span"); cls.style.fontSize="11px"; cls.style.color="var(--text-muted)"; cls.textContent = st.cls;
-        row.appendChild(jersey); row.appendChild(sname); row.appendChild(cls);
-        var pmk = portalMark(s, st.name); if (pmk) row.appendChild(pmk);
-        if(st.height){
-          var ht = document.createElement("span"); ht.style.fontSize="11px"; ht.style.color="var(--text-muted)"; ht.textContent = "· " + st.height;
-          row.appendChild(ht);
-        }
-        card.appendChild(row);
-
-        var meta = document.createElement("div"); meta.className="meta";
-        var assists = document.createElement("div"); assists.className="assists";
-        var lbl = document.createElement("span"); lbl.className="lbl"; lbl.textContent="Assists";
-        assists.appendChild(lbl);
-        assists.appendChild(document.createTextNode(st.assists == null ? "—" : st.assists));   // null: not published where scripts can read it
-        meta.appendChild(assists);
-        card.appendChild(meta);
-
-        var ret = document.createElement("div"); ret.className="ret-tag"; ret.textContent = retTag(st.cls);
-        card.appendChild(ret);
-      });
-
-      var offNote = document.createElement("div"); offNote.className = "ret-tag"; offNote.style.fontWeight = "600"; offNote.style.color = "var(--text-secondary)";
-      offNote.textContent = s.offenseNote || "Setters not researched for this school yet";
-      card.appendChild(offNote);
-      var pin = portalIncoming(s); if (pin) card.appendChild(pin);
-
-      var chips = document.createElement("div"); chips.className = "src-row tight";
-      addLink(chips, s.links.schedule, "Sched");
-      addLink(chips, s.links.roster, "Roster");
-      addLink(chips, s.links.stats, "Stats");
-      card.appendChild(chips);
-
-      host.appendChild(card);
-    });
-  })();
-
-  // ================= 05 for any other position (OTHER_POSITIONS.md) =================
-  // "2026-11-01" -> "Nov 1, 2026"
-  function niceDate(d){
-    var m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(d || "");
-    return m ? ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+m[2] - 1] + " " + (+m[3]) + ", " + m[1] : d;
-  }
-  function fmtStat(v, key){
-    if (v == null) return "—";
-    if (key === "pct") return (v < 0 ? "−" : "") + Math.abs(v).toFixed(3).replace(/^0/, "");
-    if (key === "blk") return v % 1 ? v.toFixed(1) : String(v);
-    return String(v);
-  }
-  function positionCards(host){
-    function retTag(cls){
-      if(C.finalSeason(cls)) return "Final season of eligibility — likely done after " + (TARGET - 1);
-      if(/Sr$/.test(cls || "")) return "Senior — may use a 5th year, or be done after " + (TARGET - 1);
-      return "Likely returning in " + TARGET;
-    }
-    function second(p){ return C.positionLine(p, settings.position); }   // shared with outgoing-*.html
-    byComposite.forEach(function(s){
-      var card = document.createElement("div");
-      card.className = "setcard" + (s.current ? " current" : "");
-      card.id = "setters-" + s.id;   // outgoing-setters.html links here
-      var school = document.createElement("div"); school.className = "school";
-      school.appendChild(profileLink(s));
-      if (s.current) school.appendChild(document.createTextNode(" · comparing to"));
-      var region = document.createElement("span"); region.className = "region"; region.textContent = s.conf;
-      school.appendChild(region);
-      card.appendChild(school);
-      var list = C.positionPlayers(s, settings.position);
-      if (!list.length){
-        var none = document.createElement("div"); none.className = "ret-tag"; none.style.fontWeight = "600";
-        none.textContent = s.researched ? "No " + POS.plural.toLowerCase() + " on the current roster" : "Roster not researched for this school yet";
-        card.appendChild(none);
-      }
-      list.forEach(function(p){
-        var row = document.createElement("div"); row.className = "setter";
-        var jersey = document.createElement("span"); jersey.className = "jersey"; jersey.textContent = "#" + p.jersey;
-        var sname = document.createElement("span"); sname.className = "sname"; sname.textContent = p.name;
-        var meta1 = document.createElement("span"); meta1.style.fontSize = "11px"; meta1.style.color = "var(--text-muted)";
-        meta1.textContent = [p.pos, p.cls, p.height].filter(Boolean).join(" · ");
-        row.appendChild(jersey); row.appendChild(sname); row.appendChild(meta1);
-        var pmk = portalMark(s, p.name); if (pmk) row.appendChild(pmk);
-        card.appendChild(row);
-        var meta = document.createElement("div"); meta.className = "meta";
-        var main = document.createElement("div"); main.className = "assists";
-        var lbl = document.createElement("span"); lbl.className = "lbl"; lbl.textContent = POS.statLabel;
-        main.appendChild(lbl);
-        main.appendChild(document.createTextNode(p.sp == null ? "—" : fmtStat(C.playerStat(p, POS.sort), POS.sort)));
-        meta.appendChild(main);
-        var pill = document.createElement("span"); pill.className = "pill";
-        pill.textContent = p.sp == null ? "no stats yet" : p.sp + " sets";
-        meta.appendChild(pill);
-        card.appendChild(meta);
-        if (p.sp != null){
-          var sub = document.createElement("div"); sub.className = "ret-tag"; sub.textContent = second(p).join(" · ");
-          card.appendChild(sub);
-        }
-        var ret = document.createElement("div"); ret.className = "ret-tag"; ret.textContent = retTag(p.cls);
-        card.appendChild(ret);
-      });
-      var pin = portalIncoming(s); if (pin) card.appendChild(pin);
-      var chips = document.createElement("div"); chips.className = "src-row tight";
-      addLink(chips, s.links.roster, "Roster");
-      addLink(chips, s.links.stats, "Stats");
-      card.appendChild(chips);
-      host.appendChild(card);
-    });
-  }
-
   // ================= 06 flags matrix =================
   (function(){
     var tbody = document.querySelector("#flagsTable tbody");
@@ -1454,16 +1197,9 @@
         var td = document.createElement("td");
         var span = document.createElement("span");
         span.className = "flag " + s.flags[k] + (s.flags[k] === "info" && C.factYes(s.flagDetail[k]) ? " yes" : "");
-        // fact columns (Female coach, AIA/FCA) show the fact itself instead of a rating
+        // the fact column (AIA/FCA) shows the fact itself instead of a rating
         span.textContent = icons[s.flags[k]] + " " + (s.flags[k] === "info" ? s.flagDetail[k] : labels[s.flags[k]]);
-        if(k === "beach" && s.links.beachRoster){
-          // the Beach chip links to the current beach roster (BEACH_PLAN.md §6.2)
-          var a = document.createElement("a"); a.className = "flaglink";
-          a.href = s.links.beachRoster; a.target = "_blank"; a.rel = "noopener noreferrer";
-          a.appendChild(span); td.appendChild(a);
-        } else {
-          td.appendChild(span);
-        }
+        td.appendChild(span);
         if(s.flagDetail && s.flagDetail[k] && s.flags[k] !== "info" && s.flags[k] !== "pending"){
           var det = document.createElement("span"); det.className = "flag-detail";
           det.textContent = s.flagDetail[k];
@@ -1491,7 +1227,7 @@
     loc.textContent = (s.ipeds && s.ipeds.city ? s.ipeds.city + ", " + s.ipeds.state +
       (s.ipeds.locale ? " (" + s.ipeds.locale.toLowerCase() + ")" : "") + " · " : "") +
       s.conf + " · National rank #" + s.natRank +
-      (s.confRank === "—" || s.confRank == null ? "" : " (" + s.confRank + " in conference)");
+      (s.confRank === "—" || s.confRank == null ? "" : " (" + s.confRank + " in conference)") + (s.record ? " · " + s.record : "");
     left.appendChild(h3); left.appendChild(loc);
     var hero = document.createElement("div"); hero.className = "hero";
     var val = document.createElement("div"); val.className = "val"; val.textContent = compText(s);
@@ -1551,19 +1287,6 @@
       // per year, a rough measure of program size
       side.appendChild(kv("Degree programs (IPEDS)", s.programs.join(" · ")));
     }
-    if(SETTER && s.setter){
-      side.appendChild(kv("Primary setter", (s.setter.name ? s.setter.name + " · " : "") + "#" + s.setter.jersey + " · " + s.setter.cls));
-      side.appendChild(kv("Assists / offense", s.setter.assists + " assists · " + s.offenseNote));
-    } else {
-      if(POS){
-        var top = C.positionPlayers(s, settings.position).filter(function(p){ return p.sp; }).slice(0, POS.starters);
-        side.appendChild(kv("Top " + POS.plural.charAt(0).toLowerCase() + POS.plural.slice(1), top.length ? top.map(function(p){
-          var v = C.playerStat(p, POS.sort), unit = POS.statLabel.toLowerCase();
-          return p.name + " · #" + p.jersey + " · " + (p.cls || "—") + " · " + fmtStat(v, POS.sort) + " " + (v === 1 ? unit.replace(/s$/, "") : unit);
-        }).join("; ") : "None with stats yet"));
-      }
-      if(s.offenseNote) side.appendChild(kv("Offense", s.offenseNote));   // a team fact, kept for every position
-    }
     if(sac && !s.current){
       var dv = s.composite != null && sac.composite != null ? s.composite - sac.composite : null;
       side.appendChild(kv("vs. " + CONFIG.currentName, dv == null ? "—" : (dv >= 0 ? "+" : "") + dv.toFixed(1) + " composite"));
@@ -1573,7 +1296,8 @@
       var ccRow = document.createElement("div"); ccRow.className = "kv";
       var ccK = document.createElement("div"); ccK.className = "k"; ccK.textContent = "Coaching change";
       var ccV = document.createElement("div"); ccV.className = "v";
-      ccV.appendChild(srcLink(carry("coaching.html"), C.coachText(cc)));   // the list of every change ccRow.appendChild(ccK); ccRow.appendChild(ccV);
+      ccV.appendChild(srcLink(carry("coaching.html"), C.coachText(cc)));   // the list of every change
+      ccRow.appendChild(ccK); ccRow.appendChild(ccV);
       side.appendChild(ccRow);
     }
     if(s.coachStaff && s.coachStaff[0]){
@@ -1593,34 +1317,6 @@
         asRow.appendChild(asK); asRow.appendChild(asV);
         side.appendChild(asRow);
       }
-    }
-
-    if(BEACH){
-      var bRow = document.createElement("div"); bRow.className = "kv";
-      var bK = document.createElement("div"); bK.className = "k"; bK.textContent = "Beach volleyball";
-      var bV = document.createElement("div"); bV.className = "v";
-      var b = s.beach;
-      if(!b){
-        bV.textContent = "Not researched";
-      } else if(!b.program){
-        bV.textContent = "No program";
-      } else {
-        // same label as the flag chip: "Some · 2 of 18" (BEACH_PLAN.md Step C)
-        var share = { most:"Most", some:"Some", none:"Separate team" }[b.share];
-        bV.appendChild(document.createTextNode(share + " · " + b.crossover + " of " + b.courtSize + " fall " + b.courtSeason +
-          " court players were on the spring " + b.beachSeason + " beach roster · "));
-        addLink(bV, s.links.beachRoster, "Beach roster");
-        if (beachHref(s)) {
-          bV.appendChild(document.createTextNode(" · "));
-          var cmp = document.createElement("a"); cmp.className = "srclink";
-          // "#<school id>&s=<settings>": the beach page scrolls to the school and reads the settings
-          cmp.href = carry(beachHref(s)).replace("#", "#" + s.id + "&"); cmp.target = "_blank"; cmp.rel = "noopener";
-          cmp.textContent = "Compare rosters";
-          bV.appendChild(cmp);
-        }
-      }
-      bRow.appendChild(bK); bRow.appendChild(bV);
-      side.appendChild(bRow);
     }
 
     // Local FCA: FCA staff cover nearly every area, so point to its staff finder with the campus zip
@@ -1750,18 +1446,11 @@
     addLink(srcRow, masseyUrl(s), "Massey");
     addLink(srcRow, s.links.schedule, "Schedule");
     addLink(srcRow, s.links.roster, "Roster");
+    addLink(srcRow, s.links.questionnaire, "Recruit form");
     addLink(srcRow, s.links.stats, "Stats");
-    if (BEACH && s.links.beachRoster) addLink(srcRow, s.links.beachRoster, "Beach roster");
     if (s.links.aia) srcRow.appendChild(srcLink(s.links.aia, CONFIG.faithShort || "AIA"));
     if (s.links.fca) srcRow.appendChild(srcLink(s.links.fca, "FCA"));
     if (s.climate) srcRow.appendChild(srcLink(C.climateUrl(s.climate), "Climate"));
-    // position history page (tools/position_history.py, made for some schools after a build; it lists
-    // them in data/history.js): opens on the viewer's position
-    if (s.researched && (window.SITE_HISTORY || []).indexOf(s.id) >= 0){
-      var hist = srcLink("history-" + s.id + ".html#" + (settings.position || "S"), "Position history");
-      hist.target = "_blank"; hist.rel = "noopener";
-      srcRow.appendChild(hist);
-    }
     card.appendChild(srcRow);
 
     host.appendChild(card);
@@ -1834,9 +1523,9 @@
        esc(A.seasons.football) + ", basketball " + esc(A.seasons.mbb) + ", read " + esc(A.pulled) +
        ". Neutral-site games (bowls, tournaments, classics) are left out. Hover a number for the games it covers. " +
        "Sorted by football crowd, the comparison school in its place (highlighted); schools without a football figure follow, by fan support.");
-    li("Each sport's band ranks the school among the <strong>researched</strong> schools at the same level: FBS, FCS, or D2 for football, the division for basketball. " +
+    li("Each sport's band ranks the school among the <strong>researched</strong> schools at the same level: FBS, FCS, or D2 for football, D1 or D2 for basketball. " +
        "<strong>Fan support</strong> averages two halves over the sports the school has (at least " + C.SPIRIT_MIN_SPORTS + "): crowd size, and crowd per 1,000 undergraduates " +
-       "(IPEDS fall " + esc(D.meta.enrollYear) + "). Its band ranks that among researched schools in the same division.");
+       "(IPEDS fall " + esc(D.meta.enrollYear) + "). Its band ranks that among researched schools at the same football level.");
     li("Bands, colored from green to red: Top 10%, Above average (65th to 90th percentile), Average (35th to 65th), Below average (10th to 35th), Bottom 10%. " +
        "A group of fewer than " + C.SPIRIT_MIN_PEERS + " researched schools gets no band.");
     li("² From the school's own athletics site, for a team the stats feed doesn't have. ¹ The same, added up from the season's game list, where a neutral-site game can't be told from a home game. " +

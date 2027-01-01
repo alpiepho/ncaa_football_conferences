@@ -1,10 +1,10 @@
 // Theme: Auto (follow the device), Light, or Dark. Loaded first in every page's <head> so the colors
 // are right before the page draws. The choice is a per-browser display preference kept with the
-// layout option (ncaaCompare.view.v1 {multi, theme, coach}): not in shared links, not cleared by Reset.
+// layout option (ncaaFootball.view.v1 {multi, theme, coach}): not in shared links, not cleared by Reset.
 // Every page's CSS already reads <html data-theme="light|dark">; with no attribute it follows
-// prefers-color-scheme. Source: tools/site/theme.js (copied to site2026/ by tools/build_site.py).
+// prefers-color-scheme. Source: tools/site/theme.js (copied to site/ by tools/build_site.py).
 (function () {
-  var KEY = "ncaaCompare.view.v1";
+  var KEY = "ncaaFootball.view.v1";
   function get() {
     try {
       var t = (JSON.parse(localStorage.getItem(KEY)) || {}).theme;
@@ -28,7 +28,7 @@
   }
   var api = { KEY: KEY, get: get, apply: apply, isDark: isDark, coachOn: coachOn, onchange: null };
   apply(get());
-  // the coaching-change marks (compare.js markCoach; the Python-built pages use the classes too): yellow for a new or
+  // the coaching-change marks (compare.js markCoach): yellow for a new or
   // interim head coach, orange for an open job; styled here once for every page; data-coach="off" hides both
   var st = document.createElement("style");
   st.textContent = ".coach-chg{background:rgba(234,88,12,.20);box-shadow:0 0 0 2px rgba(234,88,12,.20);" +

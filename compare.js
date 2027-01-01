@@ -1,11 +1,11 @@
 /* compare.js: viewer settings and every settings-dependent rule for the generic
  * site (REFACTOR_COMPARE.md §3, §5, §6), plus the viewer's saved schools and
- * their plain-text list (SAVE_SCHOOLS.md §4, §6). Copied to site2026/compare.js by
- * tools/build_site.py; loaded after site2026/data/schools.js (window.SITE_DATA).
+ * their plain-text list (SAVE_SCHOOLS.md §4, §6). Copied to site/compare.js by
+ * tools/build_site.py; loaded after site/data/schools.js (window.SITE_DATA).
  *
  * The build holds no player data (D8). Everything here that used to come from a
  * profile comes from the viewer's settings:
- *   {v, school: <Massey team name> | null, position: "S" | "OH" | ..., majors: "<text>",
+ *   {v, school: <Massey team name> | null, position: "QB" | "RB" | ..., majors: "<text>",
  *    home: {city, state, lat, lon} | null, updated}
  *
  * Ported from the retired profile builder (build_reports.py: resolve_cost,
@@ -16,13 +16,17 @@
 (function (root) {
   "use strict";
 
-  var KEY = "ncaaCompare.v1";
+  var KEY = "ncaaFootball.v1";
   var HASH = "s=";
 
+  // the position groups of FB_APP.md §6 (which roster labels each takes in); "" = no position picked
   var POSITIONS = [
-    ["S", "Setter"], ["OH", "Outside Hitter"], ["OPP", "Opposite"],
-    ["MB", "Middle Blocker"], ["L", "Libero / DS"]
+    ["", "Any position"], ["QB", "Quarterback"], ["RB", "Running back"], ["WR", "Wide receiver"], ["TE", "Tight end"],
+    ["OL", "Offensive line"], ["DL", "Defensive line"], ["EDGE", "Edge rusher"], ["LB", "Linebacker"],
+    ["DB", "Defensive back"], ["K", "Kicker"], ["P", "Punter"], ["LS", "Long snapper"]
   ];
+  // high school graduation years offered; null = not set
+  var GRAD_YEARS = [2027, 2028, 2029, 2030];
   // §3 generic defaults for the settings that have no field yet
   var DEFAULTS = {
     weights: { academics: 0.25, athletics: 0.30, facilities: 0.15, culture: 0.20, afford: 0.10 },
@@ -41,7 +45,6 @@
     TN: "Tennessee", TX: "Texas", UT: "Utah", VT: "Vermont", VA: "Virginia", WA: "Washington",
     WV: "West Virginia", WI: "Wisconsin", WY: "Wyoming", PR: "Puerto Rico"
   };
-  var SENIOR = ["Sr", "Gr", "5th", "R-Sr", "R-Gr"];
 
   // §5 step 1: shorthand -> CIP codes. Keys are lowercase, spaces collapsed.
   var ALIASES = {
@@ -67,7 +70,7 @@
 
   // ------------------------------------------------------------ settings
   function blank() {
-    return { v: 1, school: null, position: "S", majors: "", home: null, updated: null };
+    return { v: 1, school: null, position: "", gradYear: null, majors: "", home: null, updated: null };
   }
 
   function clean(s) {
@@ -75,6 +78,7 @@
     if (!s || typeof s !== "object") return out;
     if (typeof s.school === "string" && s.school) out.school = s.school;
     if (POSITIONS.some(function (p) { return p[0] === s.position; })) out.position = s.position;
+    if (GRAD_YEARS.indexOf(+s.gradYear) >= 0) out.gradYear = +s.gradYear;
     if (typeof s.majors === "string") out.majors = s.majors;
     var h = s.home;
     if (h && typeof h.city === "string" && typeof h.state === "string" && isFinite(h.lat) && isFinite(h.lon)) {
@@ -239,12 +243,12 @@
       id: r ? r.id : "t-" + tname.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""),
       masseyName: tname, researched: !!r,
       name: r ? r.name : t.name,
-      division: t.division, masseyConf: t.conf, confSlug: r ? r.confSlug : null,
+      division: t.division, masseyConf: t.conf, confSlug: t.confSlug || null, record: t.record || null,
       region: r ? r.region : null, tuitionType: tuitionType, costNote: r ? r.costNote || null : null,
       niche: r ? r.niche : null, earnings: r ? r.earnings : null,
       // "scorecard": federal College Scorecard median 5 years after completion (Niche no longer shows earnings)
       earningsSource: r && r.earnings != null ? (r.earningsSource || "niche") : null,
-      natRank: r ? r.natRank : t.rank, confRank: r ? r.confRank : null,
+      natRank: t.rank, confRank: t.confRank || null,
       // a hand-entered branch campus has no IPEDS locale of its own; leave it blank
       ipeds: { city: loc.city || null, state: loc.state || null, locale: t.campus ? (t.campus.locale || "") : (ip ? ip.locale : ""),
                lat: loc.lat, lon: loc.lon, zip: t.campus ? null : (ip ? ip.zip || null : null) },
@@ -253,16 +257,9 @@
       // estimated: [part indexes from the state median], from}; null if IPEDS has no cost row
       living: ip && ip.living ? ip.living : null,
       programs: ip ? ip.programs : {},
-      offenseNote: r ? r.offenseNote : null, coachStaff: r ? r.coachStaff : null,
-      femaleCoachOnStaff: r ? r.femaleCoachOnStaff : null, aiaChapter: r ? r.aiaChapter : null,
+      coachStaff: r ? r.coachStaff || null : null, aiaChapter: r ? r.aiaChapter : null,
       fcaChapter: r ? (r.fcaChapter === undefined ? null : r.fcaChapter) : null,
-      beach: r ? (r.beach === undefined ? null : r.beach) : null,
-      // every roster setter, most assists first (falls back to the older setter/secondSetter/thirdSetter)
-      setters: r ? settersOf(r) : [],
-      setter: r ? settersOf(r)[0] || null : null,
-      // every rostered player with position groups and season stats (OTHER_POSITIONS.md)
-      players: r && Array.isArray(r.players) ? r.players : [],
-      links: r ? r.links : { niche: t.niche },
+      links: r ? r.links : Object.assign({ niche: t.niche }, t.links),
       // nearest NOAA stations (tools/build_site.py build_climate); null without a location
       climate: t.climate || null,
       // campus land area (CAMPUS_SIZE_PLAN.md): {sqmi, [source]}; null if unknown
@@ -280,11 +277,6 @@
     };
   }
 
-  function settersOf(r) {
-    if (Array.isArray(r.setters)) return r.setters;
-    return [r.setter, r.secondSetter, r.thirdSetter].filter(Boolean);
-  }
-
   function inferTuitionType(t, ip) {
     if (!ip) return null;
     if (/^United States .*Academy/.test(ip.name)) return "academy";
@@ -297,6 +289,11 @@
     items = items.slice();
     if (items.length <= 1) return items.join("");
     return items.slice(0, -1).join(", ") + (items.length > 2 ? ", and " : " and ") + items[items.length - 1];
+  }
+
+  function shortDate(iso) {
+    var p = iso.split("-");
+    return ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][+p[1] - 1] + " " + +p[2] + ", " + p[0];
   }
 
   var IPEDS_BASIS = "2024-25 tuition + fees per IPEDS";
@@ -320,12 +317,17 @@
     else if (WICHE.indexOf(st) < 0) reason = (STATE_NAMES[st] || st) + " isn't a WICHE member state, so WUE never applies";
     else if (!s.researched && !w) reason = "WUE status not checked for this school";
     else if (!w || !w.participates) reason = "not a WUE-participating school" + (w && w.note ? " (" + w.note + ")" : "");
-    else if (w.transfers === false) reason = "its WUE program excludes transfer students";
     else {
       var list = w.majors === undefined ? "all" : w.majors;
-      var bits = ["transfers eligible" + (w.transfers === "specific" ? " for specific majors" : "")];
-      var notes = [];
-      if (list === "all") bits.push("all majors");
+      // first-year rules (data/2026/wue.json, from WICHE's school pages): "all" = a broad list of programs, less `except`
+      var bits = [], notes = [], not = (w.except || []);
+      var out1 = majors.filter(function (m) { return m.cips.length && m.cips.every(function (c) { return not.indexOf(c) >= 0; }); });
+      if (list === "all" && majors.length && out1.length === majors.length)
+        reason = "its WUE program doesn't list " + join(out1.map(function (m) { return m.label; }));
+      else if (list === "all") {
+        bits.push(w.listed + " bachelor's programs listed; check the major on WICHE's page");
+        out1.forEach(function (m) { notes.push(m.label + " is not on this school's WUE list; that major would pay the out-of-state rate."); });
+      }
       else if (!majors.length) reason = "its WUE program covers only specific majors; enter a major to check";
       else {
         // D9: any listed major covered -> WUE rate; the rest are footnoted
@@ -355,9 +357,10 @@
       if (!reason) {
         if (w.rate == null) reason = "no WUE rate recorded for this school";
         else {
-          if (w.minGpa) bits.push("min. " + w.minGpa.toFixed(1) + " college GPA");
+          if (w.hsGpa) bits.push("min. " + w.hsGpa + " high school GPA");
           if (w.note) bits.push(w.note);
-          return out(w.rate, "WUE rate — " + bits.join("; ") + " · WICHE's WUE rate", "wue", notes);
+          if (w.deadline) bits.push("fall 2027 deadline " + shortDate(w.deadline));
+          return out(w.rate, "WUE rate — " + bits.join("; ") + " · WICHE, " + w.rateYear + " tuition; fees are extra", "wue", notes);
         }
       }
     }
@@ -395,32 +398,14 @@
     return out;
   }
 
-  // Flag columns. Majors and cost are scored; Female coach and AiA are neutral
-  // facts (§3); Beach keeps today's Good/Watch reading of the crossover.
+  // Flag columns. Majors and cost are scored; AIA/FCA is a neutral fact (§3).
   function flagCols(majors) {
     var cols = activeMajors(majors).map(function (m) { return { key: m.key, label: m.label, short: m.label, kind: "major" }; });
     cols.push({ key: "cost", label: "Affordability", short: "Cost", kind: "scored" });
-    cols.push({ key: "coach", label: "Female coach", short: "Female coach", kind: "fact" });
-    cols.push({ key: "beach", label: "Beach volleyball", short: "Beach", kind: "scored" });
     cols.push({ key: "aia", label: "AIA/FCA", short: "AIA/FCA", kind: "fact" });   // Athletes in Action, Fellowship of Christian Athletes
     return cols;
   }
 
-  // "none": the school has a beach team but none of its court players are on it; "Separate team", never "None",
-  // which read as no beach program at all (UC Davis, 2026-12-08)
-  var BEACH_SHARE = { most: "Most", some: "Some", none: "Separate team" };
-  function beachLabel(b) {
-    if (b === null || b === undefined) return null;
-    if (!b.program) return "No program";
-    if (!b.share) return "Program · roster not counted";   // a program whose rosters couldn't be read (PrestoSports sites)
-    return BEACH_SHARE[b.share] + " · " + b.crossover + " of " + b.courtSize;
-  }
-  function beachFlag(b) {
-    if (b === null || b === undefined) return "pending";
-    return b.program && (b.share === "most" || b.share === "some") ? "good" : "warning";
-  }
-  function factFlag(v) { return v === null || v === undefined ? "pending" : "info"; }
-  function factText(v) { return v === null || v === undefined ? "—" : v ? "Yes" : "No"; }
   // AIA/FCA column: which of the two campus ministries is listed ("AIA", "FCA", "AIA + FCA"), "na" for
   // neither, null when the school hasn't been checked
   // ------------------------------------------------------------ climate (NOAA)
@@ -451,14 +436,14 @@
     if (fca) p.push("FCA");
     return p.length ? p.join(" + ") : "na";
   }
-  // a fact column shows green for a positive fact: "Yes" (female coach) or a listed ministry
-  function factYes(d) { return d === "Yes" || /^(AIA|FCA)/.test(d || ""); }
+  // the AIA/FCA column shows green for a listed ministry
+  function factYes(d) { return /^(AIA|FCA)/.test(d || ""); }
 
   // ------------------------------------------------------------ school spirit (SPIRIT_PLAN.md)
   // Home attendance at football and men's and women's basketball, from each researched school's own
   // athletics site (tools/attendance.py), as a proxy for school spirit. Each sport is ranked among the
-  // researched schools that play it at the same level (football: FBS, FCS, or D2; basketball: the
-  // division), by average crowd and by crowd per 1,000 undergraduates. A school's score is the mean of
+  // researched schools that play it at the same level (football: FBS, FCS, or D2; basketball: D1,
+  // which is FBS and FCS together, or D2), by average crowd and by crowd per 1,000 undergraduates. A school's score is the mean of
   // the two halves (mean crowd percentile, mean per-student percentile) over the sports it has, at least
   // SPIRIT_MIN_SPORTS of them; its band ranks that score among researched schools in its division.
   var SPIRIT_SPORTS = [
@@ -504,7 +489,7 @@
         var f = a[sp.key];
         if (f && f.noTeam) { s.sports[sp.key] = { status: "noTeam" }; return; }
         if (!f || !f.games) { s.sports[sp.key] = { status: "unread" }; return; }
-        var peer = sp.key === "football" ? (f.level || t.division) : t.division;
+        var peer = sp.key === "football" ? (f.level || t.division) : t.division === "D2" ? "D2" : "D1";
         var e = s.sports[sp.key] = { status: "ok", avg: f.avg, games: f.games, total: f.total, season: f.season,
                                      how: f.how, url: f.url || null, peer: peer, perK: ug ? f.avg / ug * 1000 : null };
         var g = groups[sp.key + "|" + peer] = groups[sp.key + "|" + peer] || { crowd: [], perK: [] };
@@ -577,8 +562,6 @@
     var flags = {}, detail = {};
     act.forEach(function (m) { flags[m.key] = offered[m.key].length ? "good" : "warning"; });
     flags.cost = costFlag(c.cost, c.kind, s);
-    flags.coach = factFlag(s.femaleCoachOnStaff); detail.coach = factText(s.femaleCoachOnStaff);
-    flags.beach = beachFlag(s.beach); detail.beach = beachLabel(s.beach) || "—";
     var faith = faithText(s.aiaChapter, s.fcaChapter);
     flags.aia = faith === null ? "pending" : "info"; detail.aia = faith === null ? "—" : faith;
     var offeredMajors = {};
@@ -597,16 +580,13 @@
       totalCost: c.cost == null ? null : c.kind === "academy" ? c.cost
         : s.living ? c.cost + s.living.parts[0] + s.living.parts[1] + s.living.parts[2] : null,
       earnings: s.earnings, earningsSource: s.earningsSource, natRank: s.natRank,
-      confRank: isMember ? s.confRank : "—",
+      confRank: s.confRank || "—", record: s.record,
       ipeds: s.ipeds, programs: programLines(offered, act), offeredMajors: offeredMajors,
-      offenseNote: s.offenseNote, coachStaff: s.coachStaff,
-      flags: flags, flagDetail: detail, beach: s.beach, links: s.links, climate: s.climate, area: s.area,
+      coachStaff: s.coachStaff,
+      flags: flags, flagDetail: detail, links: s.links, climate: s.climate, area: s.area,
       spirit: s.spirit, undergrads: s.undergrads, gear: s.gear, calsys: s.calsys, calendar: s.calendar,
       coffee: s.coffee
     };
-    if (s.setter) row.setter = s.setter;
-    row.setters = s.setters || [];
-    row.players = s.players || [];
     return row;
   }
 
@@ -818,7 +798,6 @@
     if (year === undefined) { var d = root.SITE_DATA; year = d && d.meta && d.meta.gear ? d.meta.gear.year : null; }
     var out = { brand: g.brand || null, extra: null, next: null, nextKind: null, muted: !g.brand, url: g.source || null, nextUrl: null };
     if (!g.brand) { out.brand = g.mixed ? "varies by team" : "not found"; return out; }
-    if (g.volleyball && g.volleyball !== g.brand) out.extra = "volleyball: " + g.volleyball;
     var n = g.next;
     if (n && n.brand && n.status === "reported") {
       out.next = n.brand + " from " + gearWhen(n.from) + " (reported)"; out.nextKind = "reported";
@@ -944,158 +923,17 @@
   // fall of next season: Oct 2026 -> 2027 (§3 target year)
   function targetYear(now) { return (now || new Date()).getFullYear() + 1; }
 
-  // ------------------------------------------------------------ outgoing setters (OUTGOING_POSITIONS.md)
-  // a class that means this is her last season: graduate, 5th year, redshirt senior
-  var FINAL_SEASON = ["Gr", "R-Sr", "5th", "5th-Yr", "R-Gr"];
-  function finalSeason(cls) { return FINAL_SEASON.indexOf(cls) >= 0; }
-  // the outgoing pages' sections (OUTGOING_POSITIONS.md Part G): the D1 WVB 5 For 5 Tracker's definite word (p.sheet,
-  // set by build_site.py load_tracker_words) decides over the class. "done" = no eligibility left, retiring, moving on:
-  // Last season whatever the class. "stay" = returning, transferring, or redshirted earlier: a Gr / 5th / R-Sr may
-  // return. Otherwise the class: Gr / 5th / R-Sr last season, Sr may return. five_for_five.group_of is the same rule.
-  function lastSeason(p) { return !!p && (p.sheet === "done" || (finalSeason(p.cls) && p.sheet !== "stay")); }
-  function mayReturn(p) { return !!p && !lastSeason(p) && (p.cls === "Sr" || finalSeason(p.cls)); }
-  // the setter the 5-1 / 6-2 note opens with (setter_history.offense_note): roster setters with
-  // assists, most first; anyone with assists if no roster setter has any. null: no assist data
-  function setterPool(setters) {
-    var real = (setters || []).filter(function (x) { return x && x.setter && x.assists; });
-    return real.length ? real : (setters || []).filter(function (x) { return x && x.assists; });
-  }
-  function mainSetter(setters) { return setterPool(setters)[0] || null; }
-  // a 6-2 half: another setter with at least this share of the main setter's assists
-  var PARTNER_SHARE = 0.6;
-  // every researched school of a division, sorted by Massey rank, into
-  // final (main setter in her last season), senior (main setter a senior, may return),
-  // partner (main setter staying, a 6-2 partner in her last season), noData
-  function outgoingSetters(division) {
-    var data = D(), out = {final: [], senior: [], partner: [], noData: [], schools: 0};
-    Object.keys(data.researched).forEach(function (id) {
-      var r = data.researched[id];
-      if (data.conferences[r.confSlug].division !== division) return;
-      out.schools++;
-      var all = settersOf(r), pool = setterPool(all), main = pool[0];
-      if (!main) { out.noData.push(id); return; }
-      var total = pool.reduce(function (n, x) { return n + x.assists; }, 0);
-      var row = {id: id, school: r, main: main, share: total ? main.assists / total : null,
-                 others: all.filter(function (x) { return x !== main; }), partner: null};
-      var partner = pool.filter(function (x) { return x !== main && lastSeason(x) && x.assists >= PARTNER_SHARE * main.assists; })[0];
-      if (lastSeason(main)) out.final.push(row);
-      else if (mayReturn(main)) out.senior.push(row);
-      else if (partner) { row.partner = partner; out.partner.push(row); }
-    });
-    var byRank = function (a, b) { return (a.school.natRank || 9999) - (b.school.natRank || 9999) || a.school.name.localeCompare(b.school.name); };
-    out.final.sort(byRank); out.senior.sort(byRank); out.partner.sort(byRank);
-    return out;
-  }
-
-  // the other positions (OUTGOING_POSITIONS.md Part B): starters are the first POSITION_SPEC.starters players at the
-  // position who have played a set, in panel 05's order, except middle blockers, whose starters are the most sets
-  // played (§B8 Q2). Players listed in two groups count at each, as in panel 05.
-  var OUTGOING_STARTER_SORT = { MB: "sp" };
-  // one page per position (§B8 Q1); tools/build_site.py writes these names from tools/site/outgoing.html
-  var OUTGOING_PAGES = { S: "outgoing-setters.html", OH: "outgoing-outside-hitters.html", OPP: "outgoing-opposites.html",
-                         MB: "outgoing-middle-blockers.html", L: "outgoing-liberos.html" };
-  function positionStarters(row, code) {
-    var spec = positionSpec(code), list = positionPlayers(row, code).filter(function (p) { return p.sp; });
-    if (OUTGOING_STARTER_SORT[code] === "sp")
-      list = list.map(function (p, i) { return { p: p, i: i }; })
-        .sort(function (a, b) { return (b.p.sp - a.p.sp) || (a.i - b.i); }).map(function (x) { return x.p; });
-    return list.slice(0, spec.starters);
-  }
-  // S: outgoingSetters. Others: {final, senior, noData, schools}; final = a starter in her last season, senior = no
-  // last-season starter but a senior starter. Rows {id, school, starters, others}; noData = no player at the
-  // position with a set played (panel 05: "No <position> on the current roster")
-  function outgoingPlayers(division, code) {
-    if (code === "S") return outgoingSetters(division);
-    var data = D(), out = {final: [], senior: [], noData: [], schools: 0};
-    Object.keys(data.researched).forEach(function (id) {
-      var r = data.researched[id];
-      if (data.conferences[r.confSlug].division !== division) return;
-      out.schools++;
-      var starters = positionStarters(r, code);
-      if (!starters.length) { out.noData.push(id); return; }
-      var row = {id: id, school: r, starters: starters,
-                 others: positionPlayers(r, code).filter(function (p) { return starters.indexOf(p) < 0; })};
-      if (starters.some(lastSeason)) out.final.push(row);
-      else if (starters.some(mayReturn)) out.senior.push(row);
-    });
-    var byRank = function (a, b) { return (a.school.natRank || 9999) - (b.school.natRank || 9999) || a.school.name.localeCompare(b.school.name); };
-    out.final.sort(byRank); out.senior.sort(byRank);
-    return out;
-  }
-  // a player's line under her main number, as panel 05 shows it (hitting, per set)
-  function positionLine(p, code) {
-    var spec = positionSpec(code);
-    if (!spec || p.sp == null) return [];
-    var ps = function (v) { return v == null ? "—" : v.toFixed(2); };
-    var pct = function (v) { return v == null ? "—" : (v < 0 ? "−" : "") + Math.abs(v).toFixed(3).replace(/^0/, ""); };
-    if (spec.sort === "k") return [pct(hitPct(p)) + " hitting", p.ta + " attempts", ps(perSet(p, "k")) + " kills/set"];
-    if (spec.sort === "blk") return [p.bs + " solo · " + p.ba + " assisted", ps(perSet(p, "blk")) + " blocks/set", p.k + " kills · " + pct(hitPct(p))];
-    return [ps(perSet(p, "dig")) + " digs/set", p.re + " reception errors", p.sa + " aces"];
-  }
-
-  function setterOpenings(rows) {
-    return rows.filter(function (r) { return !r.current && r.setter && SENIOR.indexOf(r.setter.cls) >= 0; });
-  }
-
-  // ------------------------------------------------------------ positions other than setter
-  // OTHER_POSITIONS.md §1/§8: which roster group each position lists, the stat it is ordered by,
-  // and how many starters count for "openings" (a starter who is a senior or grad student).
-  var POSITION_SPEC = {
-    OH:  { group: "OH",  plural: "Outside hitters", one: "outside hitter", sort: "k",   statLabel: "Kills",  starters: 2 },
-    OPP: { group: "OPP", plural: "Opposites",       one: "opposite",       sort: "k",   statLabel: "Kills",  starters: 1 },
-    MB:  { group: "MB",  plural: "Middle blockers", one: "middle blocker", sort: "blk", statLabel: "Blocks", starters: 2 },
-    L:   { group: "L",   plural: "Liberos / DS",    one: "libero/DS",      sort: "dig", statLabel: "Digs",   starters: 1 }
-  };
-  function positionSpec(code) { return POSITION_SPEC[code] || null; }
-
-  // derived numbers, computed here so they always agree with the stored counts
-  function totalBlocks(p) { return p.bs == null ? null : p.bs + 0.5 * (p.ba || 0); }   // NCAA: solo + ½ assist
-  function hitPct(p) { return p.ta ? (p.k - p.e) / p.ta : null; }
-  function playerStat(p, key) {
-    if (key === "blk") return totalBlocks(p);
-    if (key === "pct") return hitPct(p);
-    if (key === "perSet") return null;
-    return p[key] == null ? null : p[key];
-  }
-  function perSet(p, key) { var v = playerStat(p, key); return v == null || !p.sp ? null : v / p.sp; }
-
-  // a school's players at a position, by the position's stat (most first); ties by sets played.
-  // Players with no stats yet (null: not on the stats page) come last, in roster order.
-  function positionPlayers(row, code) {
-    var spec = positionSpec(code);
-    if (!spec) return [];
-    var list = (row.players || []).filter(function (p) { return (p.groups || []).indexOf(spec.group) >= 0; });
-    return list.map(function (p, i) { return { p: p, i: i }; }).sort(function (a, b) {
-      var x = playerStat(a.p, spec.sort), y = playerStat(b.p, spec.sort);
-      if ((x == null) !== (y == null)) return x == null ? 1 : -1;
-      if (x != null && y !== x) return y - x;
-      if ((b.p.sp || 0) !== (a.p.sp || 0)) return (b.p.sp || 0) - (a.p.sp || 0);
-      return a.i - b.i;
-    }).map(function (x) { return x.p; });
-  }
-
-  // schools where one of the top <starters> at the position is a senior or grad student
-  function positionOpenings(rows, code) {
-    var spec = positionSpec(code);
-    if (!spec) return [];
-    return rows.filter(function (r) { return !r.current; }).map(function (r) {
-      var leaving = positionPlayers(r, code).slice(0, spec.starters).filter(function (p) {
-        return p.sp && SENIOR.indexOf(p.cls) >= 0;
-      });
-      return { row: r, leaving: leaving };
-    }).filter(function (x) { return x.leaving.length; });
-  }
-
   function positionName(code) {
     var p = POSITIONS.filter(function (x) { return x[0] === code; })[0];
     return p ? p[1] : "";
   }
 
-  // one-line summary for report/map/beach pages (§3)
+  // one-line summary for report and map pages (§3)
   function summary(settings) {
     var parts = [], base = settings.school ? schoolRecord(settings.school) : null;
     parts.push(base ? "Comparing to " + base.name : "No comparison school");
-    parts.push(positionName(settings.position));
+    if (settings.position) parts.push(positionName(settings.position));
+    if (settings.gradYear) parts.push("class of " + settings.gradYear);
     if (settings.majors.trim()) parts.push(matchMajors(settings.majors).map(function (m) { return m.term; }).join(", "));
     if (settings.home) parts.push("from " + settings.home.city + ", " + settings.home.state);
     return parts.join(" · ");
@@ -1184,12 +1022,7 @@
   //   {v: 3, active: "<id>", lists: [{id, name, schools: [Massey names, in the order saved], updated}, 1-12]}
   // Every saved-list call below acts on the selected list unless given an id. Not carried in the URL hash (Q3);
   // shared only as plain text (savedText / parseSaved).
-  // Earlier keys are read once and left as they were (SAVED_DROPDOWN.md §3.1-3.2): the six-slot lists of
-  // "ncaaCompare.savedLists.v1" (v: 2; lists never used are dropped), else the single list of "ncaaCompare.saved.v1".
-  // A new key, so a page built before lists could be deleted (still open in another tab) can't pad them back to six.
-  var SAVED_KEY = "ncaaCompare.savedLists.v2";
-  var SAVED_KEY_V2 = "ncaaCompare.savedLists.v1";
-  var SAVED_KEY_V1 = "ncaaCompare.saved.v1";
+  var SAVED_KEY = "ncaaFootball.savedLists.v1";
   var SAVED_MAX = 12, SAVED_NAME_MAX = 24;
   var savedMem = null;   // this page's lists when storage is blocked
 
@@ -1229,21 +1062,6 @@
     return { v: 3, active: active, lists: lists };
   }
 
-  // the six-slot state of SAVED_KEY_V2 as a list of lists: a slot never used (empty, still its default name, and
-  // not the selected one) is dropped; order, names, and the selection are kept
-  function savedFromV2(o) {
-    var act = o && typeof o.active === "number" ? Math.floor(o.active) : 0, keep = [], active = null;
-    (o && Array.isArray(o.lists) ? o.lists : []).forEach(function (l, i) {
-      l = l || {};
-      var name = savedCleanName(l.name, i), schools = savedClean(l.schools);
-      if (i !== act && !schools.length && name === savedDefaultName(i)) return;
-      var id = savedNewId() + i;
-      if (i === act) active = id;
-      keep.push({ id: id, name: name, schools: schools, updated: l.updated || null });
-    });
-    return savedCleanState({ active: active, lists: keep });
-  }
-
   function savedWrite(state) {
     savedMem = JSON.parse(JSON.stringify(state));
     var ls = storage();
@@ -1260,17 +1078,7 @@
       try {
         var raw = ls.getItem(SAVED_KEY);
         if (raw) return savedCleanState(JSON.parse(raw));
-        // first load of this version: the six-slot lists, else the single list of v1, else one empty list
-        var v2 = ls.getItem(SAVED_KEY_V2);
-        if (v2) return savedWrite(savedFromV2(JSON.parse(v2)));
-        var old = ls.getItem(SAVED_KEY_V1), st = savedCleanState(null);
-        if (old) {
-          var o = JSON.parse(old);
-          st.lists[0].schools = savedClean(o.schools);
-          st.lists[0].updated = o.updated || null;
-          return savedWrite(st);
-        }
-        return st;
+        return savedCleanState(null);
       } catch (e) { /* fall through */ }
     }
     return savedCleanState(savedMem);
@@ -1364,7 +1172,7 @@
     });
   }
 
-  var DIV_ORDER = { D1: 1, D2: 2, D3: 3 };
+  var DIV_ORDER = { FBS: 1, FCS: 2, D2: 3 };
   // export order: division, conference, then name (how the research is done)
   function savedSort(list) {
     var d = D();
@@ -1380,11 +1188,11 @@
     return t.getFullYear() + "-" + ("0" + (t.getMonth() + 1)).slice(-2) + "-" + ("0" + t.getDate()).slice(-2);
   }
 
-  // plain text, one school per line: "Name (D1, Conference)" plus " [researched]"; the "#" header
+  // plain text, one school per line: "Name (FBS, Conference)" plus " [researched]"; the "#" header
   // names the list when a name is given (imports skip "#" lines, so it never changes a list's name)
   function savedText(list, now, name) {
     var d = D(), sorted = savedSort(list);
-    var lines = ["# NCAA women's volleyball: " + (name ? name + ", " : "") + sorted.length + " saved school" +
+    var lines = ["# NCAA football: " + (name ? name + ", " : "") + sorted.length + " saved school" +
                  (sorted.length === 1 ? "" : "s") + " (" + isoDay(now) + ")"];
     sorted.forEach(function (m) {
       var t = d.teams[m];
@@ -1412,7 +1220,7 @@
   }
 
   // Lenient import of a pasted list. Skips blank and "#" lines; strips bullets, numbers,
-  // checkboxes, and trailing [tags]; a trailing "(D1, Conference)" only breaks ties.
+  // checkboxes, and trailing [tags]; a trailing "(FBS, Conference)" only breaks ties.
   // Exact name first, then a single search hit; anything else is unmatched, never guessed.
   //   -> {schools: [Massey names, deduped, in order], lines: [{line, school, how, options}],
   //       unmatched: [those lines with no school]}
@@ -1426,7 +1234,7 @@
         .replace(/^\[[ xX]?\]\s*/, "");
       var m, hint = null;
       while ((m = /\s*\[[^\]]*\]\s*$/.exec(name)) && m.index > 0) name = name.slice(0, m.index);
-      m = /\s*\((D[123])\s*,\s*([^()]+)\)\s*$/i.exec(name);
+      m = /\s*\((FBS|FCS|D2)\s*,\s*([^()]+)\)\s*$/i.exec(name);
       if (m && m.index > 0) { hint = { division: m[1].toUpperCase(), conf: fold(m[2]) }; name = name.slice(0, m.index); }
       name = name.trim();
       function byHint(cands) {
@@ -1453,20 +1261,19 @@
   // ------------------------------------------------------------ filters (FILTER_PLAN.md)
   // "Create list…": filter every Massey team on facts the site has for all of them (phase 1:
   // division, conference, Massey rank, majors, size, type, setting, state/region, cost, distance,
-  // climate). The filter object (kept per browser by the index, ncaaCompare.filters.v1):
-  //   {divisions: ["D1",…], confs: ["D1|Big West",…], rankFrom: n|null, rankTo: n|"max"|null,
+  // climate). The filter object (kept per browser by the index, ncaaFootball.filters.v1):
+  //   {divisions: ["FBS",…], confs: ["FBS|Big 12",…], rankFrom: n|null, rankTo: n|"max"|null,
   //    majors: "nursing, kinesiology", majorsMode: "any"|"all", sizes: [1-5], types: ["public","private"],
   //    settings: ["city","suburb","town","rural"], states: ["ID",…], regions: ["West",…],
   //    costMax: n|null, costBasis: "tuition"|"total", distanceMax: n|null,
   //    sunnyMin: n|null, julyMax: n|null, janMin: n|null,
   //    researched-only (phase 3, from team sites, not Niche):
-  //    confRankMax: n|null, openings: bool (the settings' position), offense: ["5-1","6-2","split"],
-  //    beach: bool, faith: bool (AIA or FCA), femaleCoach: bool, includeUnresearched: bool,
+  //    confRankMax: n|null, gear: ["Nike",…], faith: bool (AIA or FCA), includeUnresearched: bool,
   //    start from a school (§11): similarTo: Massey name|null, similarLimit: n, similarOff: [row keys],
   //    similarLevel: "same"|"stronger"|"weaker", similarIncludeSeed: bool}
   // Empty or null = not used. AND across filters, OR within one. While a researched-only filter is set,
   // schools not researched yet are left out unless includeUnresearched (then those filters skip them).
-  var FILTER_KEY = "ncaaCompare.filters.v1";
+  var FILTER_KEY = "ncaaFootball.filters.v1";
   var SIZE_BANDS = { 1: "Under 1,000", 2: "1,000-4,999", 3: "5,000-9,999", 4: "10,000-19,999", 5: "20,000+" };
   var SETTINGS = ["city", "suburb", "town", "rural"];
   // U.S. Census regions, with "East" for the Northeast (the reports' word), plus DE, MD, WV, and DC, which the
@@ -1503,15 +1310,9 @@
     return { divisions: [], confs: [], rankFrom: null, rankTo: null, majors: "", majorsMode: "any", sizes: [],
              types: [], settings: [], states: [], regions: [], costMax: null, costBasis: "tuition",
              distanceMax: null, sunnyMin: null, julyMax: null, janMin: null,
-             confRankMax: null, openings: false, offense: [], gear: [], beach: false, faith: false, femaleCoach: false,
+             confRankMax: null, gear: [], faith: false,
              includeUnresearched: false,
              similarTo: null, similarLimit: SIMILAR_DEFAULT_LIMIT, similarOff: [], similarLevel: "same", similarIncludeSeed: true };
-  }
-  var OFFENSES = ["5-1", "6-2", "split"];
-  // the offense call's family: "5-1" (5-1 and 5-1 leaning), "6-2", "split" (a 3-way split); null if none
-  function offenseKind(note) {
-    var n = String(note || "");
-    return /^5-1/.test(n) ? "5-1" : /^6-2/.test(n) ? "6-2" : /^3-way/.test(n) ? "split" : null;
   }
   // the gear filter's choices; any other brand (Capelli Sport, Macron) is "other"
   var GEAR_BRANDS = ["Nike", "Adidas", "Under Armour", "New Balance", "other"];
@@ -1524,7 +1325,7 @@
     return k;
   }
   function researchedOnlySet(f) {
-    return f.confRankMax !== null || f.openings || f.offense.length > 0 || f.gear.length > 0 || f.beach || f.faith || f.femaleCoach;
+    return f.confRankMax !== null || f.gear.length > 0 || f.faith;
   }
   function num(v) { if (v === "" || v === null || v === undefined) return null; v = +v; return isFinite(v) ? v : null; }
   function cleanFilters(f) {
@@ -1546,9 +1347,8 @@
     o.distanceMax = num(f.distanceMax);
     o.sunnyMin = num(f.sunnyMin); o.julyMax = num(f.julyMax); o.janMin = num(f.janMin);
     o.confRankMax = num(f.confRankMax);
-    o.offense = arr(f.offense, function (x) { return OFFENSES.indexOf(x) >= 0; });
     o.gear = arr(f.gear, function (x) { return GEAR_BRANDS.indexOf(x) >= 0; });
-    ["openings", "beach", "faith", "femaleCoach", "includeUnresearched"].forEach(function (k) { o[k] = f[k] === true; });
+    ["faith", "includeUnresearched"].forEach(function (k) { o[k] = f[k] === true; });
     // a remembered starting school no longer in the data is dropped
     o.similarTo = typeof f.similarTo === "string" && D().teams[f.similarTo] ? f.similarTo : null;
     if (SIMILAR_LIMITS.indexOf(+f.similarLimit) >= 0) o.similarLimit = +f.similarLimit;
@@ -1575,9 +1375,8 @@
     ["costMax", "distanceMax", "sunnyMin", "julyMax", "janMin"].forEach(function (k) { if (f[k] !== null) n++; });
     if (f.rankFrom !== null || (f.rankTo !== null && f.rankTo !== "max")) n++;
     if (activeMajors(matchMajors(f.majors)).length) n++;
-    ["openings", "beach", "faith", "femaleCoach"].forEach(function (k) { if (f[k]) n++; });
+    if (f.faith) n++;
     if (f.confRankMax !== null) n++;
-    if (f.offense.length) n++;
     if (f.gear.length) n++;
     if (f.similarTo) n++;
     return n;
@@ -1593,7 +1392,7 @@
   // filter is required instead. The score is about the two schools, never the viewer's settings.
   // Tuning is here: weight, and "span", the difference that scores 0.
   var SIMILAR_ROWS = [
-    { key: "level", label: "Volleyball level", weight: 3, span: 0.25 },      // share of the division
+    { key: "level", label: "Football level", weight: 3, span: 0.25 },      // share of the division
     { key: "size", label: "Size", weight: 2, span: 2 },                      // size bands
     { key: "type", label: "Public/private", weight: 2 },
     { key: "cost", label: "Cost", weight: 2, span: Math.LN2 },               // log ratio: twice the price scores 0
@@ -1648,7 +1447,7 @@
            key === "setting" ? a.setting !== null : key === "climate" ? !!a.climate : !!a.place;
   }
   function similarRow(key) { return SIMILAR_ROWS.filter(function (r) { return r.key === key; })[0]; }
-  // {row key: 0-1} for the rows both schools have; shift moves the volleyball target (a share of the division)
+  // {row key: 0-1} for the rows both schools have; shift moves the football target (a share of the division)
   function similarParts(a, b, sizes, shift) {
     var o = {}, near = function (d, span) { return clamp01(1 - Math.abs(d) / span); }, R = similarRow;
     if (a.rank !== null && b.rank !== null && a.division === b.division) {
@@ -1832,32 +1631,14 @@
           if (!isFinite(cr)) return skip("confRank");
           if (cr > f.confRankMax) return false;
         }
-        if (f.openings) {
-          if (!s.players.length) return skip("openings");
-          var open = settings.position === "S" ? setterOpenings([s]).length > 0 : positionOpenings([s], settings.position).length > 0;
-          if (!open) return false;
-        }
-        if (f.offense.length) {
-          var ok = offenseKind(s.offenseNote);
-          if (!ok) return skip("offense");
-          if (f.offense.indexOf(ok) < 0) return false;
-        }
         if (f.gear.length) {
           var gk = gearKinds(s.gear);
           if (!gk.length) return skip("gear");
           if (!gk.some(function (k) { return f.gear.indexOf(k) >= 0; })) return false;
         }
-        if (f.beach) {
-          if (s.beach === null) return skip("beach");
-          if (!s.beach.program) return false;
-        }
         if (f.faith) {
           if (s.aiaChapter === null && s.fcaChapter === null) return skip("faith");
           if (!s.aiaChapter && !s.fcaChapter) return false;
-        }
-        if (f.femaleCoach) {
-          if (s.femaleCoachOnStaff === null || s.femaleCoachOnStaff === undefined) return skip("femaleCoach");
-          if (!s.femaleCoachOnStaff) return false;
         }
       }
       return true;
@@ -1893,7 +1674,7 @@
       bits.push(("Like " + f.similarTo).slice(0, SAVED_NAME_MAX));
       if (f.similarLevel !== "same") bits.push(f.similarLevel);
     }
-    if (f.divisions.length && f.divisions.length < 3) bits.push(f.divisions.slice().sort().join("-"));
+    if (f.divisions.length && f.divisions.length < 3) bits.push(Object.keys(DIV_ORDER).filter(function (d) { return f.divisions.indexOf(d) >= 0; }).join("-"));
     if (f.confs.length === 1) bits.push(f.confs[0].split("|")[1]);
     if (f.regions.length === 1 && !f.states.length) bits.push(f.regions[0]);
     if (f.states.length === 1 && !f.regions.length) bits.push(f.states[0]);
@@ -1902,19 +1683,16 @@
     if (f.costMax !== null) bits.push("<$" + (f.costMax >= 1000 ? Math.round(f.costMax / 1000) + "k" : f.costMax));
     if (f.sunnyMin !== null) bits.push(f.sunnyMin + "+ sun");
     if (f.confRankMax !== null) bits.push("top " + f.confRankMax);
-    if (f.offense.length === 1) bits.push(f.offense[0] === "split" ? "3-way" : f.offense[0]);
-    if (f.openings) bits.push("openings");
     if (f.gear.length === 1) bits.push(f.gear[0] === "other" ? "other brand" : f.gear[0]);
-    if (f.beach) bits.push("beach");
     // whole parts only: a part that doesn't fit is left out rather than cut
     var name = "";
     bits.forEach(function (b) { var n = name ? name + " " + b : b; if (n.length <= SAVED_NAME_MAX) name = n; });
     return name || (bits[0] || "Filtered list").slice(0, SAVED_NAME_MAX);
   }
 
-  // ---- transfer portal tags (PORTAL_PLAN.md; OUTGOING_POSITIONS.md Part I) ----
-  // data/portal.js (window.SITE_PORTAL: researched id -> {name key: {s, to, d, n}}) exists only in a personal build;
-  // without it every lookup is null and no page shows a tag. The reports' panel 05 and the outgoing pages share these.
+  // ---- transfer portal tags (FB_APP.md Phase 2) ----
+  // data/portal.js (window.SITE_PORTAL: researched id -> {name key: {s, to, d, n}}) isn't written yet;
+  // without it every lookup is null and no page shows a tag.
   function portalKey(n){ return String(n || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z]/g, ""); }
   function portalStatus(schoolId, name){
     var P = root.SITE_PORTAL;
@@ -1930,7 +1708,7 @@
     var a = document.createElement("a"); a.href = "portal/all.html"; a.target = "_blank"; a.rel = "noopener";
     a.className = "portal-mark" + (m.s === "Commit" ? " commit" : m.s === "Withdrawn" ? " wd" : "");
     a.textContent = portalLabel(m);
-    a.title = "Transfer portal" + (m.d ? ", posted " + m.d : "") + " (personal portal pages)";
+    a.title = "Transfer portal" + (m.d ? ", posted " + m.d : "");
     return a;
   }
 
@@ -1946,17 +1724,12 @@
     resolveCost: resolveCost, costFlag: costFlag, programsFor: programsFor, programLines: programLines,
     climateTemps: climateTemps, climateSky: climateSky, climateWhere: climateWhere,
     climateUrl: climateUrl,
-    flagCols: flagCols, factYes: factYes, faithText: faithText, beachLabel: beachLabel, beachFlag: beachFlag,
+    flagCols: flagCols, factYes: factYes, faithText: faithText,
     buildSchool: buildSchool, reportRows: reportRows,
-    milesBetween: milesBetween, targetYear: targetYear, setterOpenings: setterOpenings,
-    FINAL_SEASON: FINAL_SEASON, finalSeason: finalSeason, lastSeason: lastSeason, mayReturn: mayReturn, mainSetter: mainSetter, PARTNER_SHARE: PARTNER_SHARE,
-    outgoingSetters: outgoingSetters, outgoingPlayers: outgoingPlayers, positionStarters: positionStarters,
-    OUTGOING_STARTER_SORT: OUTGOING_STARTER_SORT, OUTGOING_PAGES: OUTGOING_PAGES, positionLine: positionLine,
-    POSITION_SPEC: POSITION_SPEC, positionSpec: positionSpec, positionPlayers: positionPlayers,
-    positionOpenings: positionOpenings, playerStat: playerStat, totalBlocks: totalBlocks, hitPct: hitPct, perSet: perSet,
-    positionName: positionName, summary: summary, join: join,
+    milesBetween: milesBetween, targetYear: targetYear,
+    positionName: positionName, GRAD_YEARS: GRAD_YEARS, summary: summary, join: join,
     fold: fold, displayName: displayName, teamWhere: teamWhere, searchSchools: searchSchools,
-    SAVED_KEY: SAVED_KEY, SAVED_KEY_V2: SAVED_KEY_V2, SAVED_KEY_V1: SAVED_KEY_V1, SAVED_MAX: SAVED_MAX, SAVED_NAME_MAX: SAVED_NAME_MAX,
+    SAVED_KEY: SAVED_KEY, SAVED_MAX: SAVED_MAX, SAVED_NAME_MAX: SAVED_NAME_MAX,
     savedLoad: savedLoad, savedSave: savedSave, savedReset: savedReset,
     savedActive: savedActive, savedActiveId: savedActiveId, savedSetActive: savedSetActive, savedLists: savedLists,
     savedNew: savedNew, savedDelete: savedDelete,
@@ -1967,7 +1740,7 @@
     divisionSizes: divisionSizes, blankFilters: blankFilters, cleanFilters: cleanFilters,
     filtersLoad: filtersLoad, filtersSave: filtersSave, filtersActive: filtersActive,
     campusSetting: campusSetting, filterSchools: filterSchools, filterName: filterName,
-    OFFENSES: OFFENSES, offenseKind: offenseKind, researchedOnlySet: researchedOnlySet,
+    researchedOnlySet: researchedOnlySet,
     GEAR_BRANDS: GEAR_BRANDS, gearKind: gearKind, gearKinds: gearKinds,
     SIMILAR_ROWS: SIMILAR_ROWS, SIMILAR_LIMITS: SIMILAR_LIMITS, similarInfo: similarInfo, similarParts: similarParts,
     similarFacts: similarFacts,
